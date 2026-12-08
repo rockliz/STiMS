@@ -1,0 +1,566 @@
+% ==============================================================================
+% Spacetime Manifold Surfing: Differential Continuation for Real-Time Caustics
+% and Curved Specular Motion Vectors (Final Revised Draft)
+% ==============================================================================
+% Note: Canonical PDF is built via `python paper/build_pdf.py` (which embeds the vector SVGs directly);
+% for pdflatex compilation, convert `figures/*.svg` to PDF/PNG or compile with `--shell-escape` + `\usepackage{svg}`.
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bh}{\mathbf{h}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bs}{\mathbf{s}}
+\newcommand{\bt}{\mathbf{t}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\detJ}{\lvert\det \bJ_{\bu}\rvert}
+
+\begin{document}
+
+\title{Spacetime Manifold Surfing: Differential Continuation for Real-Time Caustics and Curved Specular Motion Vectors}
+
+\author{Rockliz}
+\email{rockliz@protonmail.com}
+\affiliation{%
+  \institution{Independent Open-Source Study}
+  \country{}
+}
+\author{Gemini 4 Neon-High (Agent Researcher)}
+\affiliation{%
+  \institution{Vulkan 1.4 / NVIDIA GeForce RTX 4090 Study}
+  \country{}
+}
+
+\begin{teaserfigure}
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_teaser.png}
+  \caption{Spacetime Manifold Surfing (STiMS) applies a single first-order differential operator on the specular half-vector manifold to two real-time rendering problems. (a)~On the Brass Ring under an orbiting light ($1024\times 1024$, 1:1 crop and $4\times$ sRGB error heatmap), sliding specular vertices along the manifold preserves the sharp cardioid cusp without photon-mapping blur and recovers caustic sharpness missed by zeroth-order reconnection. (b)~For curved reflections ($1280\times 720$, orbiting camera viewing a static sphere and rotating hyperbolic torus), the exact same $2\times 2$ operator predicts anisotropic virtual-image motion vectors at zero extra ray cost, lowering median optical flow error from $0.953\,\text{px}$ (rigid-frame-aligned spherical mean-curvature approximation~\cite{zeng2021mv}) to $0.034\,\text{px}$.}
+  \label{fig:teaser}
+\end{teaserfigure}
+
+\begin{abstract}
+Real-time ray tracing still struggles with two geometrically coupled specular transport problems: dynamic caustics through curved refractive or reflective surfaces, and temporally coherent reflections on moving curved geometry. Standard spatiotemporal reuse treats paths as piecewise static---pinning intermediate vertices in world space or tracking primary-surface motion---which violates the law of reflection or refraction as soon as a curved surface or endpoint moves.
+
+We study \emph{Spacetime Manifold Surfing (STiMS)}, a first-order approach that tracks specular paths continuously across pixels and frames via the Implicit Function Theorem on the half-vector constraint manifold. Seeded by sparse forward light rays to avoid randomized manifold searches, STiMS predicts each shifted reflection or refraction vertex along the local tangent plane, snaps back onto arbitrary triangle meshes with a single masked hardware ray query, refines with one or two Newton iterations, and checks symmetric invertibility to reject caustic fold crossings. Applied to primary specular reflections with exact tangent-frame geodesic torsion, the same $2\times 2$ derivative yields anisotropic curved-surface motion vectors at zero extra ray cost.
+
+We evaluate STiMS against seven real-time baselines in a unified Vulkan~1.4 testbed on an idle NVIDIA RTX~4090, including stress tests chosen to probe its geometric assumptions. For curved reflection motion vectors, the rigid-frame $2\times 2$ predictor reduces median optical flow error to $0.034\,\text{px}$ ($28.0\times$ lower than a rigid-frame-aligned spherical mean-curvature approximation) and holds $0.032\,\text{px}$ median / $0.12\,\text{px}$ 95th-percentile error across GGX roughness $\alpha \in [0, 0.25]$. For single-bounce moving caustics, differential continuation outperforms zeroth-order reconnection by $+10.1\,\text{dB}$ without photon-mapping blur and remains stable on coarse 12-sided meshes and $4\times$ animation speeds. At the same time, our evaluation establishes clear practical limits: uncompacted full-screen 4K resampling takes $12.5$--$18.4\,\text{ms}$, multi-branch rippling water caustics remain far faster and cleaner with photon mapping or tile-stratified manifold sampling, and temporal accumulation amplifies rare high-weight samples near double-refraction fold singularities. We conclude with a practical guide outlining where differential continuation is effective and where alternative integrators remain preferable.
+\end{abstract}
+
+\keywords{real-time ray tracing, caustics, specular manifold sampling, reservoir resampling, curved reflection motion vectors}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Hardware ray tracing and spatiotemporal reservoir resampling (ReSTIR)~\cite{bitterli2020restir,ouyang2021restirgi,lin2022gris} have made interactive path tracing practical for diffuse and moderately glossy global illumination. However, two closely related specular phenomena remain difficult at 60\,FPS budgets: dynamic refractive and reflective caustics, and temporally stable reflections on curved moving surfaces.
+
+Both difficulties stem from the same geometric limitation. Conventional spatiotemporal reuse is \emph{zeroth-order in path space}. Standard motion vectors track primary-surface points, implicitly assuming reflected radiance is attached to the surface; on curved mirrors and glossy metals, the reflected virtual image instead slides across the surface at depths governed by local principal curvatures, causing severe temporal smearing or ghosting~\cite{zeng2021mv}. Likewise, Generalized Resampled Importance Sampling (GRIS)~\cite{lin2022gris} typically shifts paths between neighboring pixels or frames by pinning an intermediate vertex in world space (a \emph{reconnection shift}). When that vertex lies on a curved or moving specular surface, holding it fixed breaks Snell's law or the law of reflection, collapsing the specular BSDF and preventing reuse.
+
+Offline renderers resolve specular chains through Manifold Exploration~\cite{jakob2012manifold}, Manifold Next Event Estimation (MNEE)~\cite{hanika2015mnee}, and Specular Manifold Sampling (SMS)~\cite{zeltner2020sms}, which locate valid paths via Newton walks on the half-vector constraint manifold. More recently, ReSTIR~BDPT~\cite{hedstrom2025restirbdpt} combined bidirectional path tracing with caustic reservoirs, and SSP-SMS+ReSTIR~\cite{hong2025sspsms} accelerated SMS with tile-based sample-space partitioning and spatiotemporal resampling. Yet neither directly exploits the smooth local differential structure of the specular manifold across small screen-space and frame-to-frame perturbations.
+
+In this paper, we formulate and evaluate \textbf{Spacetime Manifold Surfing (STiMS)}, which replaces zeroth-order vertex pinning and blind Newton restarts with first-order predictor-corrector continuation grounded in the Implicit Function Theorem (IFT). We use the term \emph{spacetime manifold surfing} as geometric shorthand for two concrete properties of this operator: it treats screen-space pixel shifts and frame-to-frame motion uniformly as parameter perturbations along one joint spatiotemporal constraint manifold, and it slides existing specular vertices smoothly along that manifold rather than restarting searches from scratch. Once a sparse forward light ray discovers a valid caustic path, neighboring pixels and subsequent frames already lie inside the local quadratic convergence basin of that branch. Our main contributions are:
+\begin{itemize}
+  \item \textbf{Unified First-Order Manifold Operator (Sec.~\ref{sec:method_deriv}--\ref{sec:method_cont}):} A closed-form $2\times 2$ (single-bounce) and $4\times 4$ block-tridiagonal Schur-complement (double-refraction) IFT predictor paired with meshless hardware-opaque ray snapping, $1$--$2$ damped Newton correctors, and symmetric invertibility fold guards. We also derive and validate a $2.02\%$ Jacobian bias caused by omitting tangent-frame geodesic torsion on rough glossy microfacets, and verify its impact directly on GPU.
+  \item \textbf{Sparse Forward Seeding Without Bernoulli Loops (Sec.~\ref{sec:method_seed}):} Cone-aimed forward light rays populate per-pixel caustic reservoirs with exact PDFs---naturally canceling the focusing determinant---avoiding the repeated Newton trial loops of camera-side SMS.
+  \item \textbf{Zero-Extra-Ray Curved Specular Motion Vectors (Sec.~\ref{sec:method_mv}):} Applying the same $2\times 2$ IFT operator with geodesic torsion in the reflector's local rigid frame captures full anisotropic curvature and rigid rotation, holding $0.032$--$0.034\,\text{px}$ median ($0.12$--$0.13\,\text{px}$ 95th-percentile) optical flow error across roughness $\alpha \in [0, 0.25]$ with no additional rays.
+  \item \textbf{Systematic Empirical Characterization on GPU Hardware (Sec.~\ref{sec:results}--\ref{sec:discussion}):} A controlled, uncontended Vulkan~1.4 comparison against seven baselines across five animated scenes, documenting both where differential continuation excels and four concrete failure mechanisms---multi-branch reservoir variance, fold-singularity firefly amplification, Pairwise~MIS shift multiplication at 4K, and single-precision tolerance residuals---that bound real-time manifold resampling in practice.
+\end{itemize}
+
+% ==============================================================================
+\section{Background and Related Work}
+\label{sec:related}
+% ==============================================================================
+
+\subsection{Specular Manifold Transport}
+A path connecting a diffuse receiver and a light source through one or more smooth specular vertices must satisfy reflection or refraction constraints at every intermediate bounce. Jakob and Marschner~\shortcite{jakob2012manifold} formulated these constraints on local tangent planes and used Newton-Raphson walks to explore the resulting manifold inside Markov Chain Monte Carlo rendering. Hanika et~al.~\shortcite{hanika2015mnee} adapted manifold walks to unidirectional path tracing as MNEE, which is fast but biased whenever multiple valid paths connect the same endpoints: on a solid dielectric sphere, spherical aberration creates a three-branch interior bounded by a circular caustic fold where single-seed MNEE misses over $60\%$ of caustic energy. Zeltner et~al.~\shortcite{zeltner2020sms} removed this bias in Specular Manifold Sampling (SMS) by seeding Newton walks randomly and estimating inverse probability via repeated Bernoulli trials. At SIGGRAPH Asia 2025, Hong et~al.~\shortcite{hong2025sspsms} reduced SMS's search cost through tile-based Sample Space Partitioning (SSP-SMS) combined with spatiotemporal ReSTIR resampling.
+
+\subsection{Bidirectional, Photon-Based, and Resampled Caustics}
+Bidirectional path tracing~\cite{veach1997robust} and forward Light Tracing discover caustic chains naturally and without bias, but converge slowly when photons are sparse. Stochastic Progressive Photon Mapping (SPPM)~\cite{hachisuka2009sppm} gathers nearby photons within a spatial radius, trading high variance for localized kernel blur; despite its bias, SPPM remains a strong equal-time baseline for dense caustics. Reservoir resampling~\cite{bitterli2020restir,ouyang2021restirgi} was unified by Lin et~al.~\shortcite{lin2022gris} under GRIS, which proves that shifting paths across pixels or frames via any bijective mapping $T_{a\to b}$ with exact Jacobian determinant and symmetric invertibility preserves unbiasedness (building on half-vector shifts from gradient-domain path tracing~\cite{kettunen2015gdpt}). Hedstrom et~al.~\shortcite{hedstrom2025restirbdpt} extended GRIS to bidirectional paths with caustic reservoirs in ReSTIR~BDPT. STiMS adopts forward light-path seeding like ReSTIR~BDPT, but replaces zeroth-order reconnection with first-order manifold continuation. Complementary work on compatibility-guided neighbor selection~\cite{junkins2026cgns} addresses sample reuse across geometric discontinuities.
+
+\subsection{Curved-Surface Reflection Motion Vectors}
+Temporal anti-aliasing and neural denoisers rely on accurate screen-space motion vectors to reproject shading across frames. Primary-surface motion vectors track the reflector geometry rather than the reflected virtual image, smearing specular highlights. Planar virtual reflection formulas assume zero curvature and fail severely on curved objects. Zeng et~al.~\shortcite{zeng2021mv} introduced temporally reliable motion vectors for glossy reflections using a curvature-based spherical proxy depth. Because a scalar mean curvature cannot distinguish principal curvature directions on saddle-shaped (hyperbolic) surfaces or grazing viewing angles, we evaluate STiMS's full $2\times 2$ anisotropic IFT predictor directly against primary, microfacet-plane planar virtual, and rigid-frame-aligned Zeng et~al.\ spherical mean-curvature estimators across roughness $\alpha \in [0, 0.25]$.
+
+% ==============================================================================
+\section{Spacetime Manifold Surfing}
+\label{sec:method}
+% ==============================================================================
+
+\subsection{Overview}
+Figure~\ref{fig:overview} illustrates the geometric principle behind STiMS. Suppose pixel $a$ holds a valid specular path from receiver $\bx_{0,a}$ through specular vertex $\bx_{1,a}$ to light point $\bx_2$. When shifting this path to a neighboring pixel or new frame with perturbed endpoints $\Delta\bq$, pinning $\bx_{1,a}$ in place violates Snell's law or the law of reflection. Instead, STiMS treats the specular constraint $C(\bu; \bq) = \mathbf{0}$ as an implicit surface in spacetime and takes a first-order tangent step $\Delta\bu_{\text{IFT}}$ predicted by the Implicit Function Theorem.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_overview.svg}
+  \caption{Comparison of existing zeroth-order baselines (left column) against our first-order manifold continuation (right column). (a)~Pinning a caustic vertex $\bx_{1,a}$ during a reconnection shift violates the law of reflection or Snell's law ($\theta_i \neq \theta_r$), collapsing the specular BSDF to zero. (b)~STiMS slides $\bx_1$ via an IFT tangent step $\Delta\bu$, snaps back onto the triangle mesh with a single masked hardware ray query, refines with $1$--$2$ Newton steps onto a valid path ($\theta_i = \theta_r$), and verifies symmetric invertibility to guard caustic folds. (c)~For moving curved reflections, reprojecting the static surface hit $\bx_1(t)$ causes the previous-frame reflected ray to miss $\bx_2$, smearing highlights. (d)~Applying the exact same $2\times 2$ IFT solve in the reflector's rigid frame predicts the sliding reflection point $\bx_1'(t-1)$ at zero extra ray cost, tracking $\bx_2$ accurately.}
+  \label{fig:overview}
+\end{figure*}
+
+To operate directly on standard triangulated game assets without precomputed half-edge adjacency tables, STiMS projects the tangent-predicted point back onto the mesh using a single hardware-opaque ray query masked exclusively to specular casters. One or two damped Newton iterations then pull the vertex onto the exact constraint manifold, followed by a reverse shift from target back to source to verify bijectivity across caustic folds. Algorithm~\ref{alg:shift} summarizes the complete shift procedure. For primary specular reflections (Fig.~\ref{fig:overview}c--d), no search, snap, or reverse check is required: a single $2\times 2$ linear solve in the reflector's local rigid frame predicts the previous-frame reflection point directly.
+
+\begin{algorithm}[t]
+\caption{First-Order Manifold Continuation Shift $T_{a\to b}$}
+\label{alg:shift}
+\begin{algorithmic}[1]
+  \REQUIRE Converged source path $(\bx_{0,a}, \bx_{1,a}[,\bx_{2,a}], \bx_{m+1,a})$, endpoint delta $\Delta\bq$, corrector count $n_{\text{corr}}\in\{1,2\}$.
+  \STATE \textbf{Predict:} Evaluate on-manifold Jacobians $\bJ_\bu, \partial C/\partial\bq$ at source; solve $\Delta\bu_{\text{IFT}} = -\bJ_\bu^{-1}(\partial C/\partial\bq)\Delta\bq$ (Eq.~\ref{eq:ift}).
+  \STATE \textbf{Snap:} Displace each specular vertex along its tangent frame and snap onto the mesh via one caster-masked opaque hardware ray query.
+  \FOR{$k = 1 \dots n_{\text{corr}}$}
+    \STATE \textbf{Correct:} Evaluate $C(\bu;\bq_b)$, apply a damped Levenberg--Marquardt Newton step, and re-snap to the mesh.
+  \ENDFOR
+  \STATE \textbf{Validate:} Reject if $\|C\| > 5\times 10^{-4}$, $\detJ < 10^{-7}$, or any path segment is occluded.
+  \STATE \textbf{Fold Guard:} Execute reverse shift $T_{b\to a}$ from the converged target path; reject if $\|T_{b\to a}(\bx_b) - \bx_a\| > \epsilon_{\text{inv}}$.
+  \RETURN Bijective shifted path $\bx_b$ and target density $\propto \detJ(\bx_b)^{-1}$.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Half-Vector Constraint and Exact Surface Derivatives}
+\label{sec:method_deriv}
+Consider a specular or glossy sub-chain connecting endpoints $\bx_0$ and $\bx_{m+1}$ through $m \in \{1, 2\}$ curved vertices $\bx_i(\bu_i)$ with local orthonormal tangent frames $(\bs_i, \bt_i, \bn_i)$ and local microfacet target half-vector projections $\bh_i^* = (h_{i,x}^*, h_{i,y}^*)^T$ (with $\bh_i^* = \mathbf{0}$ for ideal mirror or glass interfaces). Let $\omega_{i,-} = \text{normalize}(\bx_{i-1} - \bx_i)$ and $\omega_{i,+} = \text{normalize}(\bx_{i+1} - \bx_i)$. The generalized half-vector and $2m$-dimensional constraint are
+\begin{equation}
+  \tilde{\bh}_i = \eta_{i,-}\omega_{i,-} + \eta_{i,+}\omega_{i,+}, \quad
+  \bh_i = \frac{\sigma_i}{\|\tilde{\bh}_i\|}\tilde{\bh}_i, \quad
+  C_i(\bu; \bq) = \begin{bmatrix} \bs_i \cdot \bh_i - h_{i,x}^* \\ \bt_i \cdot \bh_i - h_{i,y}^* \end{bmatrix} = \mathbf{0},
+  \label{eq:constraint}
+\end{equation}
+where $\eta_{i,-}=\eta_{i,+}=1$ for reflection, $\eta_{i,\pm}$ are the refractive indices on each side of a dielectric interface, $\sigma_i = \text{sgn}(\tilde{\bh}_i \cdot \bn_i)$ orients $\bh_i$ into the $+\bn_i$ hemisphere, and $\bq(t)$ bundles endpoint positions and rigid object transforms.
+
+Differentiating Eq.~\eqref{eq:constraint} along tangent directions $(\bs_i, \bt_i)$ yields the $2\times 2$ diagonal Jacobian block $\bJ_{\bu,i} = \partial C_i/\partial \bu_i$ via
+\begin{equation}
+  \frac{\partial \bh_i}{\partial \bx_i} = -\frac{\sigma_i}{\|\tilde{\bh}_i\|}(I - \bh_i\bh_i^T)\left(\frac{\eta_{i,-}}{d_{i,-}}(I - \omega_{i,-}\omega_{i,-}^T) + \frac{\eta_{i,+}}{d_{i,+}}(I - \omega_{i,+}\omega_{i,+}^T)\right),
+  \label{eq:dhdx}
+\end{equation}
+combined with local surface normal derivatives $(\partial \bn_i/\partial u, \partial \bn_i/\partial v)$, computed analytically on any triangle mesh from its interpolated smooth vertex normals via the triangle's $2\times 2$ edge Gram matrix. For $m=2$ double-refraction chains, $\bJ_\bu$ is a $4\times 4$ block-tridiagonal matrix $\begin{bmatrix} A & B \\ C & D \end{bmatrix}$ with $2\times 2$ off-diagonal coupling blocks $B = (\partial C_1/\partial \bx_2)[\bs_2\,\bt_2]$ and $C = (\partial C_2/\partial \bx_1)[\bs_1\,\bt_1]$, solved in closed form via the $2\times 2$ Schur complement $S = D - C A^{-1} B$ (with damped Levenberg--Marquardt fallback on $S$ near folds) and $\det \bJ_\bu = \det A \cdot \det S$.
+
+\paragraph{Tangent-Frame Geodesic Torsion on Glossy Surfaces.}
+When an orthonormal tangent frame $(\bs,\bt,\bn)$ moves across a curved surface, the tangent vectors rotate both along the normal and within the tangent plane: $\partial\bs/\partial u = -(\bs\cdot\partial\bn/\partial u)\bn + \tau_u \bt$, where $\tau_u = \bt \cdot (\partial\bs/\partial u)$ is the frame's geodesic torsion. On ideal delta surfaces ($\bh=\bn$), $\bs\cdot\bh=\bt\cdot\bh=0$ so this twist term vanishes identically. On rough glossy microfacets ($\bh^*\neq \mathbf{0}$), however, omitting $\tau_u, \tau_v$ introduces a $2.02\%$ systematic Jacobian bias under a standard global tangent basis; including the exact torsion term restores double-precision agreement to $2.89\times 10^{-11}$ (Table~\ref{tab:oracle}) and cuts GPU glossy 95th-percentile reflection flow error at $\alpha=0.25$ by $6.4\times$ ($0.77\,\text{px} \to 0.12\,\text{px}$, Sec.~\ref{sec:results_mv}).
+
+\subsection{First-Order Manifold Continuation vs.\ Direct Newton}
+\label{sec:method_cont}
+Given a converged source solution $C(\bu_a; \bq_a)=\mathbf{0}$ and a spatiotemporal perturbation $\Delta\bq = \bq_b - \bq_a$, differentiating $C(\bu(\bq); \bq)=\mathbf{0}$ yields the first-order IFT tangent step:
+\begin{equation}
+  \Delta \bu_{\text{IFT}} = -\bJ_\bu(\bu_a;\bq_a)^{-1}\left(\frac{\partial C}{\partial \bq}(\bu_a;\bq_a)\,\Delta\bq\right).
+  \label{eq:ift}
+\end{equation}
+Although Eq.~\eqref{eq:ift} resembles a Newton step, it differs fundamentally from taking a direct Newton step after moving the endpoints to $\bq_b$. The IFT predictor linearizes the manifold \emph{on the constraint surface} at $(\bu_a,\bq_a)$ where $C=\mathbf{0}$, whereas direct Newton evaluates $\bJ_\bu(\bu_a;\bq_b)^{-1}C(\bu_a;\bq_b)$ off-manifold after finite curvature distortion has degraded Jacobian conditioning. Across a $2.9\,\text{cm/frame}$ glass sphere displacement, one IFT predictor step alone yields a $150\times$ smaller constraint residual than one direct Newton step (Table~\ref{tab:oracle}).
+
+To cross discrete triangle edges on game-resolution meshes without connectivity tables, STiMS snaps each predicted point onto the specular geometry via a single hardware-opaque ray query masked exclusively to specular caster instances, followed by $1$--$2$ Levenberg--Marquardt Newton correctors. Because caustic folds and cusps occur where $\detJ \to 0$ and branches merge or vanish, a forward shift can silently jump across a fold onto another branch. Every candidate shift $T_{a\to b}$ therefore executes the symmetric reverse shift $T_{b\to a}$ and rejects whenever round-trip distance exceeds $\epsilon_{\text{inv}}$, enforcing GRIS bijectivity~\cite{lin2022gris}.
+
+\subsection{Sparse Forward Seeding and Reservoir Resampling}
+\label{sec:method_seed}
+Integrating out the Dirac delta normal distribution from the microfacet scattering model~\cite{walter2007microfacet} in area-light measure yields the generalized delta caustic integrand:
+\begin{equation}
+  f_{\Delta}^{(m)}(\bx_0,\dots,\bx_{m+1}) = \frac{\rho_d}{\pi} L_e \frac{\prod_{i=1}^m \gamma_i \, \prod_{i=0}^m G(\bx_i,\bx_{i+1})}{\detJ \prod_{i=1}^m \|\tilde{\bh}_i\|^2},
+  \label{eq:delta_integrand}
+\end{equation}
+where $\gamma_i = (1-F_i)\eta_{i,-}^2$ for refraction (combining Fresnel transmittance, Snell solid-angle scaling, and Veach's non-symmetric radiance factor~\cite{veach1997robust}) and $\gamma_i = F_i$ for reflection (since $\|\tilde{\bh}_i\|^2 = 4\cos^2\theta_i$ already supplies the reflection half-vector Jacobian factor $1/4$).
+
+Instead of searching for roots from the camera via randomized seeds and expensive reciprocal Bernoulli trials~\cite{zeltner2020sms}, STiMS traces $N_p = 65{,}536$ cone-aimed forward light rays toward each specular caster (with exact solid-angle PDF $p_\omega$). When a photon lands inside pixel $p$ at subpixel offset $\xi \in [-\tfrac{1}{2},\tfrac{1}{2}]^2$ from light-disk coordinate $(u_L, v_L)$, its forward flux contribution cancels the singular factor $\detJ^{-1}$ identically. Streaming all photons hitting pixel $p$ into a lock-free per-pixel list initializes a 96-byte canonical reservoir with exact unbiased weight $W_{\text{seed}}$ and confidence $M_{\text{seed}} = 1$, retaining the exact forward hit vertices so zero initial snaps are needed.
+
+Holding canonical pixel and light coordinates $(\xi, u_L, v_L)$ fixed across spatial and rotating-light temporal shifts gives unit domain shift Jacobian $|J_T| \equiv 1$, while evaluating Eq.~\eqref{eq:delta_integrand} at the shifted vertex accounts for caustic compression or expansion via $\detJ(\bx_b)^{-1}$. (For rough glossy paths in 4D vertex area measure with fixed local $\bh^*$, the shift Jacobian is $|\det\bJ_\bu(\bx_a)| / |\det\bJ_\bu(\bx_b)|$.) Temporal resampling maps each previous-frame reservoir using both the previous and current camera rays at subpixel offset $\xi$ ($M_{\max}=20$), followed by spatial resampling over $K \in \{1,2,4\}$ neighbors sampled across a $1.5$--$8.0$ pixel annulus under Pairwise~MIS~\cite{lin2022gris}.
+
+\subsection{Curved-Surface Virtual-Image Motion Vectors}
+\label{sec:method_mv}
+The exact same $2\times 2$ IFT operator applies directly to primary reflections on moving curved objects. Given camera position $\bx_0(t)$, primary reflection hit $\bx_1(t)$ on rigid reflector instance $k$ with world transform $\mathbf{M}_k(t) \in SE(3)$, and secondary reflected hit $\bx_2(t)$, we first map the previous frame's camera and secondary hit into frame $t$'s reflector-local coordinate system:
+\begin{equation}
+  \Delta\bx_0 = \mathbf{M}_k(t)\mathbf{M}_k(t-1)^{-1}\bx_0(t-1) - \bx_0(t), \quad
+  \Delta\bx_2 = \mathbf{M}_k(t)\mathbf{M}_k(t-1)^{-1}\bx_2(t-1) - \bx_2(t).
+  \label{eq:se3_mv}
+\end{equation}
+Evaluating Eq.~\eqref{eq:ift} at $\bx_1(t)$ using the triangle's local smooth normal derivatives $(\partial\bn_1/\partial u, \partial\bn_1/\partial v)$ and exact tangent-frame geodesic torsion predicts the displaced reflection point $\bx_1'(t) = \bx_1(t) + \Delta u\,\bs_1 + \Delta v\,\bt_1$ in a single $2\times 2$ linear solve with \emph{zero additional rays}. Transforming $\bx_1'(t)$ back to frame $t-1$ via $\mathbf{M}_k(t-1)\mathbf{M}_k(t)^{-1}$ and projecting through the previous camera yields an exact first-order anisotropic motion vector. Using full $SE(3)$ rigid-frame conjugation in Eq.~\eqref{eq:se3_mv} rather than a pure-translation endpoint delta eliminates rigid-rotation error on spinning geometry (reducing 95th-percentile flow error on our rotating hyperbolic torus from $3.94\,\text{px}$ to $0.13\,\text{px}$).
+
+% ==============================================================================
+\section{Verification and Experimental Setup}
+\label{sec:setup}
+% ==============================================================================
+
+\subsection{Double-Precision Analytical Verification}
+Before writing GPU shaders, we verified every derivative, integrand, Jacobian determinant, and continuation step in a double-precision reference suite against central finite differences and brute-force Monte Carlo integration (Table~\ref{tab:oracle}). All analytical Jacobian blocks agree with central finite differences to better than $1.17\times 10^{-9}$, and the closed-form $2\times 2$ Schur complement matches dense $4\times 4$ inversion to machine precision ($1.32\times 10^{-15}$). This verification stage also uncovered two key subtleties prior to GPU deployment: (i)~the $2.02\%$ glossy Jacobian bias from omitted tangent-frame torsion, and (ii)~the presence of three overlapping spherical-aberration branches inside the solid glass sphere bounded by a circular fold ring at radius $r = 0.074\,\text{m}$.
+
+\begin{table}[t]
+\centering
+\caption{Double-precision analytical verification summary prior to GPU shader implementation.}
+\label{tab:oracle}
+\small
+\begin{tabular}{p{3.0cm}p{2.3cm}r}
+\toprule
+Verification Check & Configuration & Measured Result \\
+\midrule
+Analytical vs.\ central-FD Jacobians & $m=1$ delta/glossy, $m=2$ double refr. & $<1.17\times 10^{-9}$ rel.\ err. \\
+Closed-form $2\times 2$ Schur complement & $m=2$ $4\times 4$ block vs.\ dense inverse & $1.32\times 10^{-15}$ sol. \\
+Oblique $m=2$ delta integrand & Sphere ($R=0.4\,\text{m}$) vs.\ 2M LT & $+0.69\%$ ($z=+0.34$) \\
+Glossy GRIS Jacobian (torsion on/off) & Rough microfacet vs.\ FD area ratio & $2.89\times 10^{-11}$ vs.\ $2.02\%$ \\
+IFT predictor vs.\ direct Newton & Moving $m=2$ sphere ($2.9\,\text{cm/f}$) & $150\times$ lower $\|C\|$ \\
+Curved virtual-image MV (1 step) & Mirror sphere ($8.5\,\text{cm}$ cam shift) & $0.030\,\text{mrad}$ vs.\ $4.51$ \\
+256-trial MC unbiasedness & Animated 1D caustic strip & $+0.42\%$ ($z=+0.33$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unified Vulkan 1.4 Testbed and Baselines}
+To ensure fair apples-to-apples timings, STiMS and all seven competitor baselines run inside a single standalone C++20 and HLSL (DXC SPIR-V) headless Vulkan~1.4 ray-query testbed sharing identical triangle meshes, acceleration structures, BRDFs, random number generators, and GPU timestamp queries. Diagnostic counters confirmed zero \texttt{NaN} or \texttt{Inf} pixels across all runs. We note two narrow implementation shortcuts in the caustic shaders: our 96-byte reservoir omits vertex-2 normal storage for $m=2$ chains (reconstructing $\bn_2$ radially for the spherical Glass Sphere caster; arbitrary $m=2$ meshes would pack an octahedron-encoded normal), and caustic temporal shifts use pure instance translation (whereas curved reflection motion vectors use full $SE(3)$ conjugation).
+
+\paragraph{Hardware-Opaque Caster-Masked Snapping.}
+Early GPU profiling revealed that snapping predicted manifold points with an unmasked non-opaque ray-query candidate loop caused high register pressure, pushing the spatial pass to $3.26\,\text{ms}$ even at $512\times 512$. Assigning specular casters an exclusive acceleration-structure visibility mask and enabling hardware-opaque ray traversal removed the software loop and reduced spatial continuation latency by more than $3\times$.
+
+\paragraph{Baseline Scope and Fairness Audits.}
+All baselines are clean-room re-implementations of their published core mechanisms inside our unified testbed rather than the authors' full production engines: (1)~\emph{Unidirectional Path Tracing (4\,SPP)} and \emph{ReSTIR~PT}~\cite{lin2022gris} with Pairwise~MIS; (2)~\emph{Forward Light Tracing} at $65\text{K}$ photons (matching STiMS's seed count) and $524\text{K}$ photons ($8\times$ budget); (3)~\emph{SPPM}~\cite{hachisuka2009sppm} run single-frame ($262\text{K}$ photons, avoiding motion ghosting on animated scenes) at $2.5\,\text{cm}$ and $4.5\,\text{cm}$ gather radii with an 8{,}192-photon hash-cell traversal cap; (4)~\emph{SMS (Bounded-64)}~\cite{zeltner2020sms} with randomized Newton seeds and reciprocal Bernoulli estimation capped at 64 trials; (5)~\emph{SSP-SMS+ReSTIR (Tile)}~\cite{hong2025sspsms} stratifying 4 caster angular sectors across $2\times 2$ pixel tiles with 16-trial bounded Bernoulli estimation and Pairwise~MIS resampling; (6)~\emph{ReSTIR~BDPT (Reconn.)}~\cite{hedstrom2025restirbdpt} using identical $65\text{K}$ forward light seeding with zeroth-order reconnection shifts and backward-checked Pairwise~MIS; and (7)~\emph{Zeng et~al.\ (2021)}~\cite{zeng2021mv} using their analytical spherical mean-curvature virtual-depth formula rotated into the reflector's rigid frame, alongside primary-surface and microfacet-plane planar virtual reflection motion vectors.
+
+\subsection{Animated Benchmark Scenes and Hardware Telemetry}
+We evaluate five animated scenes against converged Forward Light Tracing references ($134\text{M}$ photons on Oil Lamp at $1024\times 1024$; $33.6\text{M}$ on all other scenes) and 10-iteration converged Newton ground truth for specular optical flow:
+\begin{itemize}
+  \item \textbf{Glass Sphere:} Moving solid dielectric sphere ($m=2$, $\eta=1.5$) casting a focused disk with a bright circular fold ring and three-branch spherical-aberration interior.
+  \item \textbf{Brass Ring:} Static curved reflective metal ring ($m=1$) under an orbiting area light, casting a moving cardioid caustic cusp onto a textured floor.
+  \item \textbf{Oil Lamp:} Lathe-turned thin glass chimney and brass base ($m=1$ specular casters) viewed by an orbiting camera over a checkerboard table.
+  \item \textbf{Water Pool (Adversarial):} Deforming multi-wave water surface ($m=1$) where $B \ge 5$ distinct wave facets illuminate each floor pixel simultaneously. Because our testbed retains only the current-frame acceleration structure, temporal MIS is disabled for both STiMS and ReSTIR~BDPT on this deforming mesh to avoid stale-geometry bias.
+  \item \textbf{Curved Reflectors:} Orbiting camera viewing a static mirror/glossy sphere and a rotating saddle-curved (hyperbolic) torus across GGX VNDF~\cite{heitz2018vndf} roughness $\alpha \in \{0.00, 0.03, 0.08, 0.15, 0.25\}$.
+\end{itemize}
+
+All timings were recorded on an isolated NVIDIA GeForce RTX~4090 (Windows~11) via hardware timestamp queries. Across all six experiments, \texttt{nvidia-smi} telemetry logged $0$--$13\%$ background GPU utilization ($2$--$3\%$ during Table~\ref{tab:sota}'s main comparison; steady $2580$--$2745\,\text{MHz}$ clocks), with counterbalanced interleaved ABBA/BAAB timing blocks in Table~\ref{tab:sota} ($n=6$) and Table~\ref{tab:ablation} ($n=3$) yielding tight 95\% confidence intervals ($\pm 0.00$--$0.18\,\text{ms}$ for most methods).
+
+% ==============================================================================
+\section{Results}
+\label{sec:results}
+% ==============================================================================
+
+\subsection{Comparison Against Real-Time Caustic Baselines}
+Table~\ref{tab:sota} and Figures~\ref{fig:crops_hero}--\ref{fig:crops_hard} compare all caustic integrators at $1024\times 1024$ on animated frame~11 using an independent-seed ROI mask (preventing selection bias).
+
+\begin{table*}[t]
+\centering
+\caption{Comparison against real-time baselines on an idle RTX~4090 ($1024\times 1024$, animated frame~11, 6-run interleaved ABBA median GPU time $\pm$ 95\% CI, independent ROI mask). Equal-time efficiency is $(\text{RelMSE}_{\text{ROI}} \cdot t_{\text{ms}})^{-1}$ (higher is better). $\dagger$Unidirectional Path Tracing and ReSTIR~PT integrate direct and caustic illumination jointly against the full-lighting reference; all other rows evaluate caustics-only against the caustics-only reference ($134\text{M}$ photons on Oil Lamp, $33.6\text{M}$ on others), with per-scene best caustic metrics in bold.}
+\label{tab:sota}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Scene & Method & GPU (ms) & ROI RMSE & ROI RelMSE & sRGB PSNR & Flux Ratio & Eff.\ $\uparrow$ \\
+\midrule
+Glass Sphere & Path Tracing (4\,SPP)$^\dagger$ & $1.47 \pm 0.00$ & 2.6718 & 24.5089 & 12.69 & 1.103 & 0.0 \\
+Glass Sphere & ReSTIR PT$^\dagger$ & $1.06 \pm 0.00$ & 5.0614 & 57.8491 & 11.85 & 0.985 & 0.0 \\
+Glass Sphere & Light Tracing (65K) & $0.46 \pm 0.00$ & 0.3867 & 0.1980 & 18.29 & 0.999 & 11.0 \\
+Glass Sphere & Light Tracing (524K) & $0.65 \pm 0.02$ & \textbf{0.1398} & \textbf{0.0247} & 23.64 & 1.000 & \textbf{61.9} \\
+Glass Sphere & SPPM ($r=2.5\,\text{cm}$, biased) & $12.20 \pm 0.64$ & 0.1701 & 0.0826 & \textbf{26.35} & 0.938 & 1.0 \\
+Glass Sphere & SPPM ($r=4.5\,\text{cm}$, biased) & $12.42 \pm 0.31$ & 0.8494 & 0.2232 & 22.83 & 0.445 & 0.4 \\
+Glass Sphere & SMS (Bounded-64) & $6.02 \pm 1.31$ & 8.9211 & 41.3461 & 13.21 & 0.944 & 0.0 \\
+Glass Sphere & SSP-SMS + ReSTIR (Tile) & $7.38 \pm 0.37$ & 2.7019 & 5.2395 & 18.27 & 0.696 & 0.0 \\
+Glass Sphere & ReSTIR BDPT (Reconn.) & $1.41 \pm 0.04$ & 0.3902 & 0.1502 & 18.87 & 0.996 & 4.7 \\
+Glass Sphere & \emph{\textbf{STiMS (1 corr., Ours)}} & $3.55 \pm 0.12$ & 0.8882 & 0.0477 & 23.62 & 0.985 & 5.9 \\
+Glass Sphere & \emph{\textbf{STiMS (2 corr., Ours)}} & $5.87 \pm 0.23$ & 0.8639 & 0.0687 & 24.55 & 0.969 & 2.5 \\
+\midrule
+Brass Ring & Path Tracing (4\,SPP)$^\dagger$ & $1.59 \pm 0.00$ & 2.7180 & 30.4249 & 12.44 & 0.998 & 0.0 \\
+Brass Ring & ReSTIR PT$^\dagger$ & $1.02 \pm 0.00$ & 5.8292 & 114.3324 & 12.39 & 1.110 & 0.0 \\
+Brass Ring & Light Tracing (65K) & $0.43 \pm 0.00$ & 0.6760 & 5.6499 & 5.51 & 0.996 & 0.4 \\
+Brass Ring & Light Tracing (524K) & $0.48 \pm 0.00$ & 0.2387 & 0.6822 & 10.17 & 1.001 & 3.1 \\
+Brass Ring & SPPM ($r=2.5\,\text{cm}$, biased) & $1.52 \pm 0.02$ & \textbf{0.0899} & \textbf{0.0430} & \textbf{24.61} & 0.942 & \textbf{15.3} \\
+Brass Ring & SPPM ($r=4.5\,\text{cm}$, biased) & $2.64 \pm 0.04$ & 0.1326 & 0.0759 & 21.84 & 0.872 & 5.0 \\
+Brass Ring & SMS (Bounded-64) & $0.95 \pm 0.03$ & 44.3667 & 2775.0282 & 5.11 & 1.765 & 0.0 \\
+Brass Ring & SSP-SMS + ReSTIR (Tile) & $1.20 \pm 0.01$ & 1.6825 & 13.7480 & 8.87 & 0.833 & 0.1 \\
+Brass Ring & ReSTIR BDPT (Reconn.) & $1.44 \pm 0.00$ & 0.5818 & 3.2933 & 6.41 & 0.820 & 0.2 \\
+Brass Ring & \emph{\textbf{STiMS (1 corr., Ours)}} & $1.70 \pm 0.01$ & 0.3305 & 0.4354 & 15.20 & 1.008 & 1.3 \\
+Brass Ring & \emph{\textbf{STiMS (2 corr., Ours)}} & $1.74 \pm 0.01$ & 0.3026 & 0.3619 & 16.47 & 1.007 & 1.6 \\
+\midrule
+Oil Lamp & Path Tracing (4\,SPP)$^\dagger$ & $1.45 \pm 0.04$ & 0.7677 & 18.6912 & 17.25 & 1.116 & 0.0 \\
+Oil Lamp & ReSTIR PT$^\dagger$ & $0.99 \pm 0.02$ & 1.3579 & 32.4279 & 18.00 & 1.090 & 0.0 \\
+Oil Lamp & Light Tracing (65K) & $0.43 \pm 0.00$ & 0.1798 & 2.2297 & 20.26 & 0.992 & 1.1 \\
+Oil Lamp & Light Tracing (524K) & $0.48 \pm 0.00$ & 0.0625 & 0.2859 & 18.80 & 1.002 & 7.3 \\
+Oil Lamp & SPPM ($r=2.5\,\text{cm}$, biased) & $0.54 \pm 0.01$ & \textbf{0.0297} & 0.0081 & \textbf{28.44} & 0.852 & \textbf{228.2} \\
+Oil Lamp & SPPM ($r=4.5\,\text{cm}$, biased) & $0.66 \pm 0.01$ & 0.0334 & \textbf{0.0073} & 27.63 & 0.799 & 208.9 \\
+Oil Lamp & SMS (Bounded-64) & $2.56 \pm 0.06$ & 0.0622 & 0.2187 & 18.95 & 0.615 & 1.8 \\
+Oil Lamp & SSP-SMS + ReSTIR (Tile) & $2.62 \pm 0.02$ & 0.2604 & 6.5763 & 22.25 & 0.677 & 0.1 \\
+Oil Lamp & ReSTIR BDPT (Reconn.) & $1.38 \pm 0.12$ & 0.1430 & 1.3656 & 20.46 & 0.777 & 0.5 \\
+Oil Lamp & \emph{\textbf{STiMS (1 corr., Ours)}} & $2.38 \pm 0.01$ & 0.0831 & 0.0813 & 24.52 & 0.941 & 5.2 \\
+Oil Lamp & \emph{\textbf{STiMS (2 corr., Ours)}} & $2.46 \pm 0.02$ & 0.0828 & 0.0768 & 24.60 & 0.962 & 5.3 \\
+\midrule
+Water Pool & Path Tracing (4\,SPP)$^\dagger$ & $1.56 \pm 0.00$ & 2.0192 & 106.6927 & 9.31 & 0.774 & 0.0 \\
+Water Pool & ReSTIR PT$^\dagger$ & $1.09 \pm 0.24$ & 4.3635 & 514.3252 & 8.23 & 0.831 & 0.0 \\
+Water Pool & Light Tracing (65K) & $0.43 \pm 0.00$ & 0.7521 & 16.8333 & 6.12 & 0.991 & 0.1 \\
+Water Pool & Light Tracing (524K) & $0.50 \pm 0.01$ & 0.2679 & 2.1339 & 7.50 & 0.999 & 0.9 \\
+Water Pool & SPPM ($r=2.5\,\text{cm}$, biased) & $0.70 \pm 0.00$ & 0.0396 & 0.0464 & 22.84 & 0.999 & \textbf{30.8} \\
+Water Pool & SPPM ($r=4.5\,\text{cm}$, biased) & $1.30 \pm 0.17$ & \textbf{0.0359} & \textbf{0.0384} & \textbf{23.59} & 0.994 & 20.1 \\
+Water Pool & SMS (Bounded-64) & $3.17 \pm 0.43$ & 0.3732 & 4.0239 & 8.53 & 0.995 & 0.1 \\
+Water Pool & SSP-SMS + ReSTIR (Tile) & $2.89 \pm 0.01$ & 0.1045 & 0.3130 & 14.83 & 0.979 & 1.1 \\
+Water Pool & ReSTIR BDPT (Reconn.) & $1.40 \pm 0.01$ & 0.7464 & 16.3138 & 6.12 & 0.992 & 0.0 \\
+Water Pool & \emph{\textbf{STiMS (1 corr., Ours)}} & $2.72 \pm 0.02$ & 0.4362 & 5.6283 & 6.43 & 0.994 & 0.1 \\
+Water Pool & \emph{\textbf{STiMS (2 corr., Ours)}} & $2.64 \pm 0.12$ & 0.4363 & 5.6327 & 6.43 & 0.994 & 0.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig1_strip_glass_sphere.png}\\[4pt]
+  \includegraphics[width=\linewidth]{../figures/fig1_strip_curved_ring.png}
+  \caption{Native 1:1 magnified crops (top row of each pair) and $4\times$ sRGB Inferno error heatmaps (bottom row) on \textbf{Glass Sphere} ($m=2$) and \textbf{Brass Ring} ($m=1$) at $1024\times 1024$. STiMS preserves crisp caustic boundaries and cardioid cusps without SPPM's bright kernel-blur halos and outperforms ReSTIR~BDPT reconnection and SSP-SMS+ReSTIR in tone-mapped sRGB PSNR. Inside Glass Sphere, isolated bright fold-edge fireflies elevate STiMS's linear HDR RMSE relative to $524\text{K}$ Light Tracing and ReSTIR~BDPT despite higher sRGB PSNR.}
+  \label{fig:crops_hero}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig1_strip_oil_lamp.png}\\[4pt]
+  \includegraphics[width=\linewidth]{../figures/fig1_strip_water_pool.png}
+  \caption{Native 1:1 crops and $4\times$ error heatmaps on \textbf{Oil Lamp} (moving camera, $m=1$ chimney/base) and \textbf{Water Pool} (adversarial deforming multi-branch ripples). On Water Pool, STiMS's single-reservoir design suffers strong inter-branch variance ($0.436$ RMSE) and trails both SPPM ($0.040$ RMSE, $0.70\,\text{ms}$) and SSP-SMS+ReSTIR ($0.105$ RMSE, $2.89\,\text{ms}$).}
+  \label{fig:crops_hard}
+\end{figure*}
+
+Four distinct patterns emerge across the four scenes:
+\begin{itemize}
+  \item \textbf{Differential continuation vs.\ zeroth-order reconnection:} On Brass Ring, STiMS (2~corr.) achieves $16.47\,\text{dB}$ sRGB PSNR (flux ratio $1.007$, RelMSE $0.362$, $1.74\,\text{ms}$) compared to $6.41\,\text{dB}$ (flux ratio $0.820$, RelMSE $3.293$, $1.44\,\text{ms}$) for ReSTIR~BDPT reconnection---a $+10.1\,\text{dB}$ gain and $9.1\times$ lower RelMSE---and surpasses $524\text{K}$ Light Tracing ($+6.3\,\text{dB}$) and SSP-SMS+ReSTIR ($+7.6\,\text{dB}$) in tone-mapped PSNR. On Oil Lamp, STiMS (2~corr.) achieves $24.60\,\text{dB}$ (RelMSE $0.077$, flux ratio $0.962$) vs.\ $20.46\,\text{dB}$ (RelMSE $1.366$, flux ratio $0.777$) for ReSTIR~BDPT. On Glass Sphere, fixed ReSTIR~BDPT preserves full flux ($0.996$) with lower linear HDR RMSE ($0.390$ vs.\ $0.864$) because it does not propagate fold-edge fireflies, while STiMS (2~corr.) delivers $+5.7\,\text{dB}$ higher sRGB PSNR ($24.55$ vs.\ $18.87\,\text{dB}$) and $2.2\times$ lower RelMSE ($0.069$ vs.\ $0.150$).
+  \item \textbf{Bias--variance--density trade-off with SPPM:} Whenever smooth kernel blur is acceptable, SPPM ($r=2.5\,\text{cm}$) achieves the lowest RMSE and highest equal-time efficiency on Brass Ring ($1.52\,\text{ms}$, efficiency $15.3$), Oil Lamp ($0.54\,\text{ms}$, $228.2$), and Water Pool ($0.70\,\text{ms}$, $30.8$). However, the error heatmaps in Fig.~\ref{fig:crops_hero} show bright yellow-white blur halos along every sharp cusp and fold boundary, and on Glass Sphere's tightly focused disk, high per-cell photon density slows SPPM to $12.20\,\text{ms}$ ($3.4\times$ slower than 1-corr.\ STiMS); at $r=4.5\,\text{cm}$, dense cells again exceed the 8{,}192-photon hash cap (flux ratio $0.445$).
+  \item \textbf{Linear HDR fold fireflies vs.\ equal-time Light Tracing:} On Glass Sphere, $524\text{K}$ Light Tracing runs in $0.65\,\text{ms}$ and achieves $6.2\times$ lower linear HDR RMSE than STiMS ($0.140$ vs.\ $0.864$, efficiency $61.9$ vs.\ $2.5$), even though STiMS (2~corr.) achieves higher sRGB PSNR ($24.55$ vs.\ $23.64\,\text{dB}$). Inspecting the crop (Fig.~\ref{fig:crops_hero}, top right) reveals why: rare samples shifted close to the $\detJ \to 0$ fold ring acquire large weights and appear as isolated bright fireflies that dominate squared linear error while contributing little to tone-mapped sRGB error. On Brass Ring, $524\text{K}$ Light Tracing likewise achieves higher equal-time efficiency ($3.1$ vs.\ $1.6$) and lower linear RMSE ($0.239$ vs.\ $0.303$) despite noisier visual appearance ($10.17$ vs.\ $16.47\,\text{dB}$ sRGB PSNR).
+  \item \textbf{Weakness on deforming multi-branch water:} On Water Pool, STiMS outperforms spatial-only ReSTIR~BDPT ($0.436$ vs.\ $0.746$ RMSE, both preserving full flux at $0.994$ / $0.992$), yet still performs poorly compared to SPPM ($0.040$ RMSE, $22.84\,\text{dB}$, $0.70\,\text{ms}$) and tile-stratified SSP-SMS+ReSTIR ($0.105$ RMSE, $14.83\,\text{dB}$, $2.89\,\text{ms}$). When $B \ge 5$ wave facets simultaneously illuminate each floor pixel, storing a single path per pixel forces the reservoir to pick one branch and scale its radiance by $B$, creating strong inter-branch variance.
+\end{itemize}
+
+\subsection{Curved-Surface Specular Motion Vectors}
+\label{sec:results_mv}
+Table~\ref{tab:mv} and Figures~\ref{fig:mv_visual}--\ref{fig:mv_curve} evaluate all motion-vector estimators on the Curved Reflectors scene at $1280\times 720$ against 10-iteration converged Newton ground-truth specular flow. The combined benchmark shader---which executes primary rays, secondary reflection rays, all four estimators, and the 10-iteration Newton ground truth in a single pass---takes $0.107$--$0.110\,\text{ms}$ total, making STiMS's incremental $2\times 2$ ALU cost negligible.
+
+\begin{table}[t]
+\centering
+\caption{Curved-surface reflection motion vector error on the Curved Reflectors scene ($1280\times 720$, orbiting camera viewing a static sphere and rotating hyperbolic torus; $0.107$--$0.110\,\text{ms}$ for the combined 5-estimator pass) across GGX roughness $\alpha$. All reflective estimators account for rigid reflector rotation; Planar Virtual reflects across the sampled microfacet plane.}
+\label{tab:mv}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+$\alpha$ & Estimator & Med.\ (px) & Mean (px) & P95 (px) & Warp PSNR \\
+\midrule
+0.00 & Primary Surface & 2.124 & 2.357 & 4.17 & 19.70 \\
+0.00 & Planar Virtual & 9.181 & 8.170 & 13.43 & 16.26 \\
+0.00 & Zeng et~al.\ (2021) & 0.953 & 1.462 & 3.66 & 20.38 \\
+0.00 & \textbf{STiMS $2\times 2$ IFT} & \textbf{0.034} & \textbf{0.224} & \textbf{0.13} & \textbf{20.78} \\
+0.00 & Ground Truth & 0.000 & 0.000 & 0.00 & 20.80 \\
+\midrule
+0.03 & Primary Surface & 2.128 & 2.350 & 4.17 & 16.91 \\
+0.03 & Planar Virtual & 9.177 & 8.179 & 13.43 & 15.73 \\
+0.03 & Zeng et~al.\ (2021) & 0.947 & 1.455 & 3.63 & 16.87 \\
+0.03 & \textbf{STiMS $2\times 2$ IFT} & \textbf{0.034} & \textbf{0.226} & \textbf{0.13} & \textbf{16.92} \\
+\midrule
+0.08 & Primary Surface & 2.127 & 2.330 & 4.09 & 14.73 \\
+0.08 & Planar Virtual & 9.191 & 8.225 & 13.44 & 14.36 \\
+0.08 & Zeng et~al.\ (2021) & 0.930 & 1.433 & 3.48 & 14.70 \\
+0.08 & \textbf{STiMS $2\times 2$ IFT} & \textbf{0.033} & \textbf{0.231} & \textbf{0.13} & \textbf{14.73} \\
+\midrule
+0.15 & Primary Surface & 2.114 & 2.300 & 4.01 & 13.26 \\
+0.15 & Planar Virtual & 9.234 & 8.302 & 13.48 & 13.12 \\
+0.15 & Zeng et~al.\ (2021) & 0.907 & 1.403 & 3.28 & 13.25 \\
+0.15 & \textbf{STiMS $2\times 2$ IFT} & \textbf{0.033} & \textbf{0.240} & \textbf{0.12} & \textbf{13.29} \\
+\midrule
+0.25 & Primary Surface & 2.084 & 2.275 & 3.93 & 12.17 \\
+0.25 & Planar Virtual & 9.315 & 8.424 & 13.52 & 12.11 \\
+0.25 & Zeng et~al.\ (2021) & 0.880 & 1.380 & 3.09 & 12.16 \\
+0.25 & \textbf{STiMS $2\times 2$ IFT} & \textbf{0.032} & \textbf{0.254} & \textbf{0.12} & \textbf{12.17} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig6_mv_visual.png}
+  \caption{Visual optical flow error maps ($0$--$4\,\text{px}$ Inferno scale, $\alpha=0.00$) on the Curved Reflectors scene. Primary motion vectors smear both reflectors; planar virtual motion vectors saturate; rigid-frame-aligned Zeng et~al.~\cite{zeng2021mv} handles the center of the isotropic sphere reasonably well but degrades at grazing angles and across the rotating hyperbolic torus. STiMS's $2\times 2$ IFT operator maintains near-zero error across both surfaces ($0.034\,\text{px}$ median, $0.13\,\text{px}$ 95th percentile) at zero extra ray cost.}
+  \label{fig:mv_visual}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig6_curved_mv.svg}
+  \caption{Median curved-surface reflection optical flow error vs.\ GGX roughness $\alpha$. With exact tangent-frame geodesic torsion enabled on GPU, STiMS stays flat at $0.032$--$0.034\,\text{px}$ across the entire roughness sweep.}
+  \label{fig:mv_curve}
+\end{figure}
+
+At $\alpha=0.00$, STiMS achieves $0.034\,\text{px}$ median and $0.13\,\text{px}$ 95th-percentile optical flow error---$28.0\times$ lower median error than rigid-frame-aligned Zeng et~al.\ ($0.953\,\text{px}$), $62.5\times$ lower than primary motion vectors ($2.124\,\text{px}$), and $270\times$ lower than planar virtual reflection vectors ($9.181\,\text{px}$)---matching 10-iteration Newton ground-truth warp PSNR ($20.78$ vs.\ $20.80\,\text{dB}$, HDR RMSE $0.0444$ vs.\ $0.0445$). Figure~\ref{fig:mv_visual} shows the geometric reason: a scalar mean-curvature depth proxy breaks down wherever the two principal curvatures have opposite signs (the saddle-shaped torus) or at oblique incidence, whereas the $2\times 2$ matrix $\bJ_\bu$ encodes the full anisotropic surface curvature tensor.
+
+Enabling exact geodesic tangent-frame torsion (Sec.~\ref{sec:method_deriv}) on GPU yields a notable result across rough glossy materials ($\alpha \in [0.03, 0.25]$): whereas omitting torsion allowed 95th-percentile error to drift to $0.77\,\text{px}$ at $\alpha=0.25$, including torsion holds STiMS flat at \textbf{$0.032$--$0.034\,\text{px}$ median and $0.12$--$0.13\,\text{px}$ 95th percentile} across the entire roughness sweep---$27.5\times$ lower median error than Zeng et~al.\ ($0.880\,\text{px}$) even at $\alpha=0.25$. At the same time, raw 1-SPP frame-to-frame image warp PSNR saturates at the stochastic GGX lobe noise floor ($16.92 \to 12.17\,\text{dB}$), matching ground truth identically. For glossy surfaces, STiMS motion vectors accurately track the underlying microfacet half-vector trajectory and are therefore best used to guide temporal denoisers (DLSS Ray Reconstruction, ReBLUR) or half-vector-coupled glossy ReSTIR rather than direct 1-SPP pixel warping.
+
+\subsection{Statistical Unbiasedness and Single-Precision Limits}
+Table~\ref{tab:unbiased} and Figure~\ref{fig:unbiased} evaluate statistical convergence over $N=32$ independent seeded runs ($512\times 512$, caustics-only, frame~7) against $33.6\text{M}$-photon ground truth. Forward Light Tracing passes closely across all scenes (relative error $\le 0.19\%$), validating our reference and forward seeding pipeline (seed-only parity agrees to $0.9999995$).
+
+\begin{table}[t]
+\centering
+\caption{Statistical bias test over $N=32$ independent seeds ($512\times 512$, caustics-only, frame~7) against $33.6\text{M}$-photon ground truth.}
+\label{tab:unbiased}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Scene & Estimator & Whole Bias & Whole $z$ & ROI Bias & ROI $z$ \\
+\midrule
+Glass Sphere & \textbf{STiMS (Inv.\ ON)} & $\mathbf{-1.16\%}$ & $\mathbf{-2.21}$ & $\mathbf{-1.17\%}$ & $\mathbf{-2.22}$ \\
+Glass Sphere & STiMS (Inv.\ OFF) & $-5.04\%$ & $-9.25$ & $-5.06\%$ & $-9.25$ \\
+Glass Sphere & Forward LT & $-0.06\%$ & $-2.28$ & $-0.06\%$ & $-2.22$ \\
+\midrule
+Brass Ring & \textbf{STiMS (Inv.\ ON)} & $\mathbf{+0.81\%}$ & $\mathbf{+4.06}$ & $\mathbf{+0.99\%}$ & $\mathbf{+4.43}$ \\
+Brass Ring & STiMS (Inv.\ OFF) & $-4.77\%$ & $-24.53$ & $-5.56\%$ & $-25.92$ \\
+Brass Ring & Forward LT & $-0.06\%$ & $-1.22$ & $-0.04\%$ & $-0.68$ \\
+\midrule
+Oil Lamp & \textbf{STiMS (Inv.\ ON)} & $\mathbf{-2.37\%}$ & $\mathbf{-4.84}$ & $\mathbf{-3.31\%}$ & $\mathbf{-5.50}$ \\
+Oil Lamp & STiMS (Inv.\ OFF) & $-1.07\%$ & $-2.15$ & $-2.44\%$ & $-4.06$ \\
+Oil Lamp & Forward LT & $-0.19\%$ & $-0.90$ & $-0.04\%$ & $-0.17$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig2_unbiasedness_conv.svg}
+  \caption{Log-log convergence of caustic ROI linear HDR RMSE over $N \in [1, 32]$ independent seeds compared against the ideal $O(1/\sqrt{N})$ slope.}
+  \label{fig:unbiased}
+\end{figure}
+
+Enabling symmetric invertibility reduces systematic caustic energy loss substantially on fold and cusp geometry: from $-5.04\%$ to $-1.16\%$ on Glass Sphere ($4.3\times$ reduction, $z=-2.21$) and from $-4.77\%$ to $+0.81\%$ on Brass Ring ($5.9\times$ reduction, $z=+4.06$), with all three scenes tracking the $O(1/\sqrt{N})$ convergence slope across $N=1\dots 32$ (Fig.~\ref{fig:unbiased}). On the moving-camera Oil Lamp scene, accounting for both previous and current camera rays in the temporal shift leaves a $-2.37\%$ whole-image residual ($-3.31\%$ ROI) from finite FP32 Newton tolerances ($\|C\| < 5\times 10^{-4}$), finite snap ray radii, and $\detJ < 10^{-7}$ guards at grazing silhouettes. Unlike our double-precision oracle ($z=+0.33$), GPU FP32 STiMS is therefore best characterized as \emph{asymptotically near-unbiased} (within $0.8$--$2.4\%$ whole-image flux error) rather than strictly unbiased.
+
+\subsection{Stress Tests: Coarse Meshes, Fast Motion, and Multi-Branch Water}
+Figure~\ref{fig:stress} probes STiMS's operating limits across three adversarial sweeps at $512\times 512$:
+\begin{itemize}
+  \item \textbf{Coarse game meshes:} Reducing Brass Ring tessellation from 96 down to 12 radial segments drops 1-corrector spatial invertibility from $84.9\%$ to $64.2\%$ (RelMSE $0.233 \to 0.783$, sRGB PSNR $16.27 \to 11.85\,\text{dB}$), as $C^0$ normal discontinuities across wide triangles overshoot a single step. Adding a second Newton corrector restores 12-sided invertibility to $81.1\%$ and cuts RelMSE by $45\%$ ($0.783 \to 0.431$, PSNR $14.30\,\text{dB}$) at nearly identical runtime ($0.47$ vs.\ $0.48\,\text{ms}$). On Oil Lamp, invertibility stays at or above $96.7\%$ ($98.9\%$ with 2 correctors) down to 12 segments.
+  \item \textbf{Animation velocity cliff:} Increasing animation speed from $0\times$ to $4\times$ 60\,FPS on Brass Ring causes direct Newton without the IFT predictor to collapse from $99.3\%$ to $15.6\%$ temporal invertibility (RelMSE $1.235$, PSNR $7.66\,\text{dB}$). With the IFT predictor enabled, STiMS holds $82.6\%$ invertibility with 1 corrector (RelMSE $0.314$) and $88.3\%$ with 2 correctors (RelMSE $0.260$---$4.8\times$ lower error---PSNR $16.58\,\text{dB}$) for $+0.03\,\text{ms}$ ($0.47$ vs.\ $0.44\,\text{ms}$). On Glass Sphere at $4\times$ speed, IFT retains $98.3\%$ vs.\ $56.2\%$ temporal invertibility, though direct Newton exhibits lower linear HDR RMSE ($0.086$ vs.\ $0.328$) because lower temporal survival drops fold-edge fireflies.
+  \item \textbf{Multi-branch water seed budget:} Scaling initial forward rays $16\times$ ($16\text{K} \to 262\text{K}$) on Water Pool (with deforming-mesh temporal MIS disabled) lowers STiMS RMSE cleanly at the expected $O(1/\sqrt{N_p})$ rate ($0.446 \to 0.226 \to 0.114$), outperforming raw Light Tracing ($0.772 \to 0.383 \to 0.192$) by $1.7\times$ through spatial sharing. However, STiMS still trails SPPM ($0.076 \to 0.042 \to 0.027$ RMSE) by $4.2\times$ in error at $2.2\times$ higher runtime ($0.65$ vs.\ $0.30\,\text{ms}$) because a single-slot reservoir cannot additively merge overlapping wave branches.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig4a_coarse_mesh.svg}\\[4pt]
+  \includegraphics[width=\linewidth]{../figures/fig4b_velocity_cliff.svg}
+  \caption{Adversarial stress sweeps at $512\times 512$. Top: Coarse mesh tessellation ($12$--$96$ radial segments); adding a second Newton corrector recovers 12-sided Brass Ring spatial invertibility from $64.2\%$ to $81.1\%$. Bottom: Animation speed sweep ($0\times$--$4\times$ 60\,FPS); direct Newton without the IFT predictor drops to $15.6\%$ temporal invertibility on Brass Ring while STiMS holds $82.6\%$ (1 corr.) and $88.3\%$ (2 corr.).}
+  \label{fig:stress}
+\end{figure}
+
+\subsection{Component Ablations, Temporal Dynamics, and 4K Scaling}
+Table~\ref{tab:ablation} ablates each algorithmic component at $1024\times 1024$ using 3-run interleaved medians on an idle RTX~4090, yielding strictly monotonic runtimes across every configuration. On Brass Ring, removing the IFT predictor inflates RelMSE $4.1\times$ ($0.452 \to 1.873$) and drops spatial invertibility from $93.5\%$ to $72.4\%$; removing temporal reuse inflates RelMSE $4.7\times$ ($2.122$); removing spatial reuse inflates RelMSE $2.4\times$ ($1.106$); and removing symmetric invertibility introduces a $-7.5\%$ flux bias ($1.009 \to 0.925$). On Glass Sphere, removing IFT raises RelMSE $2.6\times$ ($0.042 \to 0.110$), removing spatial reuse raises RelMSE $3.9\times$ ($0.166$), and removing invertibility drops flux conservation from $99.4\%$ to $93.8\%$.
+
+\begin{table}[t]
+\centering
+\caption{Component ablation study on an idle RTX~4090 ($1024\times 1024$, animated frame~11, 3-run interleaved median GPU ms, $65\text{K}$ initial forward rays).}
+\label{tab:ablation}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Scene & Configuration & ms & T.\ Inv. & S.\ Inv. & RelMSE & Flux \\
+\midrule
+Glass Sphere & \textbf{Full STiMS (1c, 2t)} & \textbf{3.60} & \textbf{99.0\%} & \textbf{99.0\%} & \textbf{0.0421} & \textbf{0.994} \\
+Glass Sphere & 2 Newton Correctors & 6.10 & 99.5\% & 99.5\% & 0.0480 & 0.988 \\
+Glass Sphere & Direct Newton (No IFT) & 2.85 & 93.1\% & 86.4\% & 0.1097 & 0.997 \\
+Glass Sphere & No Invertibility Check & 2.48 & 99.2\% & 99.2\% & 0.0400 & 0.938 \\
+Glass Sphere & No Temporal Reuse & 2.14 & 0.0\% & 56.1\% & 0.0672 & 0.999 \\
+Glass Sphere & No Spatial Reuse & 1.60 & 88.4\% & 0.0\% & 0.1662 & 0.990 \\
+Glass Sphere & 1 Spatial Tap & 2.47 & 98.8\% & 98.8\% & 0.0590 & 0.966 \\
+Glass Sphere & 4 Spatial Taps & 5.37 & 99.1\% & 99.1\% & 0.0319 & 1.014 \\
+\midrule
+Brass Ring & \textbf{Full STiMS (1c, 2t)} & \textbf{1.70} & \textbf{95.5\%} & \textbf{93.5\%} & \textbf{0.4517} & \textbf{1.009} \\
+Brass Ring & 2 Newton Correctors & 1.75 & 96.2\% & 94.9\% & 0.3677 & 0.999 \\
+Brass Ring & Direct Newton (No IFT) & 1.64 & 89.5\% & 72.4\% & 1.8728 & 1.085 \\
+Brass Ring & No Invertibility Check & 1.62 & 95.6\% & 93.9\% & 0.4366 & 0.925 \\
+Brass Ring & No Temporal Reuse & 1.72 & 0.0\% & 80.8\% & 2.1215 & 0.986 \\
+Brass Ring & No Spatial Reuse & 1.30 & 95.9\% & 0.0\% & 1.1062 & 1.000 \\
+Brass Ring & 1 Spatial Tap & 1.49 & 95.9\% & 93.9\% & 0.5408 & 1.001 \\
+Brass Ring & 4 Spatial Taps & 2.16 & 95.1\% & 93.0\% & 0.3879 & 1.012 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:temporal} tracks frame-by-frame temporal convergence across frames $0\dots 15$ at $512\times 512$. On Brass Ring, STiMS converges steadily, cutting ROI RelMSE $2.9\times$ from frame~0 ($0.590$) to frame~15 ($0.201$) and staying well below ReSTIR~BDPT ($1.451$) and $65\text{K}$ Light Tracing ($1.311$). On Water Pool (not shown), spatial-only STiMS stays flat at $0.221$--$0.226$ RMSE ($1.7\times$ below spatial-only ReSTIR~BDPT at $0.376$--$0.387$) while SSP-SMS+ReSTIR improves ($0.140 \to 0.098$) and SPPM remains lowest ($0.039$--$0.040$). Most instructively, on Glass Sphere, STiMS's linear HDR RMSE \emph{increases} from frame~0 ($0.194$) to frame~15 ($0.988$) because temporal accumulation ($M \to 20$) preserves and replicates occasional high-weight samples drawn near the circular fold singularity.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig5_temporal_curved_ring.svg}\\[4pt]
+  \includegraphics[width=\linewidth]{../figures/fig5_temporal_glass_sphere.svg}
+  \caption{Frame-by-frame temporal convergence over animated frames $0$--$15$ ($512\times 512$). On Brass Ring (top), STiMS reduces ROI RelMSE overall by $2.9\times$ ($0.590 \to 0.201$). On Glass Sphere (bottom), temporal accumulation raises linear HDR RMSE from $0.194$ to $0.988$ as rare high-weight samples near the $\detJ \to 0$ fold ring persist across frames.}
+  \label{fig:temporal}
+\end{figure}
+
+\paragraph{Full-Screen 4K Scaling.}
+Table~\ref{tab:scaling} reports isolated-GPU resolution scaling from 720p to 4K ($3840\times 2160$) for full-screen uncompacted STiMS. Even on an idle RTX~4090, full-screen 4K runtimes reach $12.48\,\text{ms}$ (Brass Ring), $15.61\,\text{ms}$ (Oil Lamp), and $18.36\,\text{ms}$ (Glass Sphere)---well above a $1$--$2\,\text{ms}$ real-time caustic budget. The pass breakdown explains why: the spatial continuation pass accounts for $51$--$64\%$ of total frame time ($6.38$--$11.76\,\text{ms}$ at 4K). Under Pairwise~MIS with $K=2$ neighbor taps, each tap evaluates both forward ($a\to b$) and reverse ($b\to a$) shifts, and symmetric invertibility doubles each shift into a round-trip---executing up to 8 full manifold shifts (each tracing $1$--$2$ mesh snaps plus visibility rays) per active pixel while uncompacted 2D tiles suffer warp divergence between caustic and empty pixels.
+
+\begin{table}[t]
+\centering
+\caption{Full-screen uncompacted STiMS resolution scaling on an idle RTX~4090 (3-run median total frame time in ms, with per-pass breakdown from the median run).}
+\label{tab:scaling}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Scene & Res. & Total & G-Buf & Seed & Temp & Spat & Shade \\
+\midrule
+Brass Ring & 720p & 1.58 & 0.23 & 0.02 & 0.34 & 0.80 & 0.20 \\
+Brass Ring & 1080p & 3.36 & 0.51 & 0.02 & 0.70 & 1.71 & 0.42 \\
+Brass Ring & 1440p & 6.01 & 0.83 & 0.02 & 1.24 & 2.94 & 0.98 \\
+Brass Ring & \textbf{4K} & \textbf{12.48} & 1.87 & 0.02 & 2.61 & 6.38 & 1.60 \\
+\midrule
+Glass Sphere & 720p & 3.20 & 0.22 & 0.04 & 0.60 & 2.13 & 0.21 \\
+Glass Sphere & 1080p & 6.62 & 0.51 & 0.05 & 1.10 & 4.54 & 0.43 \\
+Glass Sphere & 1440p & 10.01 & 0.83 & 0.04 & 1.66 & 6.75 & 0.74 \\
+Glass Sphere & \textbf{4K} & \textbf{18.36} & 1.87 & 0.05 & 3.06 & 11.76 & 1.63 \\
+\midrule
+Oil Lamp & 720p & 2.55 & 0.22 & 0.01 & 0.40 & 1.73 & 0.20 \\
+Oil Lamp & 1080p & 5.90 & 0.51 & 0.02 & 0.77 & 4.20 & 0.41 \\
+Oil Lamp & 1440p & 9.50 & 0.88 & 0.02 & 1.34 & 6.55 & 0.71 \\
+Oil Lamp & \textbf{4K} & \textbf{15.61} & 1.87 & 0.01 & 2.49 & 9.68 & 1.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+% ==============================================================================
+
+Taken together, our results show that no single real-time caustic method dominates across all geometry and lighting regimes. Table~\ref{tab:regime} synthesizes our empirical measurements into a practical decision guide for rendering engineers.
+
+\begin{table*}[t]
+\centering
+\caption{Practical regime guide synthesized from our idle RTX~4090 Vulkan~1.4 evaluation.}
+\label{tab:regime}
+\small
+\begin{tabular}{p{3.5cm}p{2.9cm}p{4.3cm}p{5.0cm}}
+\toprule
+Rendering Scenario & Preferred Approach & Measured Behavior (RTX~4090) & Key Geometric / System Trade-Off \\
+\midrule
+Curved specular \& glossy motion vectors ($\alpha \le 0.25$) & \textbf{STiMS $2\times 2$ IFT} & $0.032$--$0.034\,\text{px}$ med., $0.12$--$0.13\,\text{px}$ P95, $0$ extra rays & Full anisotropic curvature + geodesic torsion + exact $SE(3)$ frame beats spherical proxy $28\times$ at negligible ALU cost. \\
+\midrule
+Sharp $m=1$ hero caustics, moving or coarse ($\ge 12$ segs) meshes & \textbf{STiMS (2 corr.)} for crisp cusps; \textbf{SPPM} if blur OK & STiMS: $16.47\,\text{dB}$, $1.007$ flux, $88.3\%$ inv.\ at $4\times$ speed; SPPM: $1.52\,\text{ms}$ & STiMS avoids SPPM cusp blur and beats ReSTIR~BDPT ($+10.1\,\text{dB}$); SPPM is faster when kernel smoothing is acceptable. \\
+\midrule
+Focused $m=2$ solid glass props & \textbf{Light Tracing (524K)} or regularized STiMS & LT: $0.65\,\text{ms}$, RMSE $0.140$, eff.\ $61.9$; STiMS: $24.55\,\text{dB}$ PSNR; SPPM: $12.20\,\text{ms}$ & Focused beams concentrate photons efficiently for LT; dense hash cells stall SPPM; fold singularities trigger STiMS fireflies. \\
+\midrule
+Deforming multi-branch water ripples ($B \ge 5$) & \textbf{SPPM} (biased) or \textbf{SSP-SMS + ReSTIR} & SPPM: $0.040$ RMSE ($0.70\,\text{ms}$); SSP-SMS: $0.105$ RMSE ($2.89\,\text{ms}$) & Single-reservoir STiMS has a high inter-branch variance constant ($0.436$ RMSE at 65K) and lacks prev-frame geometry. \\
+\midrule
+Full-screen 4K caustics ($<2\,\text{ms}$ budget) & \textbf{SPPM / LT} (or future tile-compacted STiMS) & Uncompacted STiMS: $12.5$--$18.4\,\text{ms}$ at 4K & Pairwise~MIS + invertibility runs $4$--$8$ manifold shifts/px; active-receiver compaction or half-res execution is required. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Multi-Branch Overlap and Reservoir Capacity}
+STiMS stores one manifold path per pixel reservoir. Whenever many distinct specular branches illuminate the same receiver point---such as rippling water or faceted crystal---resampling selects a single branch and scales it by the branch count. Although denser forward seeding reduces error at $O(1/\sqrt{N_p})$, the variance constant remains far higher than additive photon gathering. Extending reservoirs to hold $K$ stratified branch slots, or coupling STiMS temporal tracking with SSP-SMS spatial partitioning~\cite{hong2025sspsms}, is a natural direction for future work.
+
+\subsection{Fold-Singularity Firefly Amplification}
+Because the delta caustic target density scales as $\detJ^{-1}$, paths shifted arbitrarily close to a caustic fold receive very large weights. Temporal resampling can propagate these rare outliers across multiple frames, raising linear HDR RMSE over time (Fig.~\ref{fig:temporal}, bottom). Regularized fold-aware MIS weights or Jacobian-clamped defensive sampling---explicitly trading a small, bounded bias near singularities for temporal stability---would be needed before deploying STiMS on double-refraction glass in production.
+
+\subsection{4K Compute Cost and Active-Receiver Compaction}
+The primary performance bottleneck at 4K is not the IFT algebra or forward seeding ($0.01$--$0.05\,\text{ms}$), but executing $4$--$8$ manifold shifts per pixel across an uncompacted full-screen dispatch. In typical scenes, caustics occupy only $5$--$15\%$ of screen pixels. Indirect tile or pixel compaction of active caustic receivers, half-resolution caustic buffers, or cheaper approximate MIS schemes could reduce 4K cost by an order of magnitude and merit systematic evaluation.
+
+\subsection{Deforming Geometry, Rigid Rotation, and Single-Precision Residuals}
+Unbiased backward temporal shifts on deforming meshes (water waves, skinned characters) require retaining the previous frame's acceleration structure so backward snaps land on frame $t-1$'s surface; rigid $SE(3)$ transforms suffice only for rigid props (and should be extended from our curved-MV shader into the caustic shaders for rotating casters, alongside octahedron-packed $\bn_2$ normals for non-spherical $m=2$ meshes). Finally, finite FP32 Newton convergence tolerances leave a $0.8$--$2.4\%$ whole-image flux residual near extreme grazing silhouettes, which may be reduced via mixed-precision residual accumulation or adaptive tolerance scaling.
+
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ==============================================================================
+
+We presented Spacetime Manifold Surfing, a unified first-order formulation that applies the Implicit Function Theorem on the specular half-vector manifold to both dynamic caustic resampling and curved-surface specular motion vectors. Implemented alongside seven baselines in a unified Vulkan~1.4 testbed on an RTX~4090, our evaluation clarifies both the genuine value and the practical boundaries of differential manifold continuation.
+
+For curved specular and glossy reflections, the exact $SE(3)$ rigid-frame $2\times 2$ IFT motion vector with tangent-frame geodesic torsion is immediately practical: it requires no additional rays, adds negligible ALU overhead, and holds $0.032$--$0.034\,\text{px}$ median ($0.12$--$0.13\,\text{px}$ 95th-percentile) optical flow error across roughness $\alpha \in [0, 0.25]$---$28\times$ lower than a rigid-frame-aligned spherical mean-curvature approximation across both isotropic and saddle-curved surfaces. For caustics, differential continuation substantially outperforms zeroth-order reconnection ($+10.1\,\text{dB}$ on Brass Ring) and off-manifold Newton steps ($4.8\times$ lower error at $4\times$ speed) and remains robust on coarse 12-sided game meshes, yet full-screen uncompacted 4K execution remains too expensive ($12.5$--$18.4\,\text{ms}$), multi-branch water caustics favor SPPM or SSP-SMS+ReSTIR, and double-refraction fold singularities require variance regularization. Consequently, real-time renderers stand to benefit most from a hybrid strategy: adopting STiMS's zero-extra-ray curved motion vectors broadly for temporal denoising, pairing tile-compacted continuation with fold regularization for sharp hero caustics, and relying on photon mapping or partitioned manifold sampling for dense multi-branch water.
+
+\paragraph{Authorship \& Review Transparency Note.}
+This technical report is an independent open-source study co-authored by Rockliz and a Gemini 4 Neon-High agent researcher. It has \emph{not} undergone formal human peer review. Prior to release, two independent read-only Gemini 4 Neon-High reviewer agents audited the manuscript, FP64 oracles, GPU shaders, and raw JSON logs in fresh contexts (archived verbatim with author responses in \texttt{paper/PEER\_REVIEW.md}).
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

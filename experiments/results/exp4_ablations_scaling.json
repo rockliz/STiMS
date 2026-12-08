@@ -1,0 +1,921 @@
+{
+  "git": "b7ab665",
+  "gpu_start": {
+    "name": "NVIDIA GeForce RTX 4090",
+    "clock_mhz": 2580.0,
+    "power_w": 77.76,
+    "temp_c": 42.22,
+    "util_pct": 13.0,
+    "contended_warning": false
+  },
+  "ablations": {
+    "glass_sphere": {
+      "full_stims": {
+        "gpu_ms": 3.5983,
+        "stage_ms": {
+          "gbuf": 0.2734,
+          "seed": 0.043,
+          "temp": 0.7496,
+          "spat": 2.3009,
+          "shade": 0.2314
+        },
+        "temp_inv_pct": 99.03836196883913,
+        "spat_inv_pct": 99.02871776111213,
+        "roi": {
+          "rmse": 0.914658478207196,
+          "mae": 0.13080352671168594,
+          "rel_mse": 0.04214727629963039,
+          "psnr_srgb": 24.447784158215484,
+          "mean_lum_est": 0.24642575829556385,
+          "mean_lum_ref": 0.24800876098915933,
+          "energy_ratio": 0.9936171501067872
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 51965,
+          "temp_att": 357307,
+          "temp_conv": 354337,
+          "temp_inv_ok": 353871,
+          "spat_att": 710710,
+          "spat_conv": 704658,
+          "spat_inv_ok": 703807,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "no_ift": {
+        "gpu_ms": 2.8468,
+        "stage_ms": {
+          "gbuf": 0.2734,
+          "seed": 0.044,
+          "temp": 0.5499,
+          "spat": 1.75,
+          "shade": 0.2294
+        },
+        "temp_inv_pct": 93.11694602545928,
+        "spat_inv_pct": 86.436769119515,
+        "roi": {
+          "rmse": 0.36627375797991774,
+          "mae": 0.07057579013819847,
+          "rel_mse": 0.10971190858536932,
+          "psnr_srgb": 20.179695137918806,
+          "mean_lum_est": 0.2472133483927858,
+          "mean_lum_ref": 0.24800876098915933,
+          "energy_ratio": 0.9967928044428709
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 51965,
+          "temp_att": 280762,
+          "temp_conv": 270851,
+          "temp_inv_ok": 261437,
+          "spat_att": 533774,
+          "spat_conv": 489613,
+          "spat_inv_ok": 461377,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "no_inv": {
+        "gpu_ms": 2.4791,
+        "stage_ms": {
+          "gbuf": 0.2734,
+          "seed": 0.041,
+          "temp": 0.4649,
+          "spat": 1.4725,
+          "shade": 0.2273
+        },
+        "temp_inv_pct": 99.1738216976986,
+        "spat_inv_pct": 99.17917009464588,
+        "roi": {
+          "rmse": 0.8754279619048793,
+          "mae": 0.13417772764556757,
+          "rel_mse": 0.0399777272327151,
+          "psnr_srgb": 24.194446011195122,
+          "mean_lum_est": 0.23261935728937716,
+          "mean_lum_ref": 0.24800876098915933,
+          "energy_ratio": 0.9379481449026115
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 51965,
+          "temp_att": 373164,
+          "temp_conv": 370081,
+          "temp_inv_ok": 370081,
+          "spat_att": 742663,
+          "spat_conv": 736567,
+          "spat_inv_ok": 736567,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "no_temp": {
+        "gpu_ms": 2.1412,
+        "stage_ms": {
+          "gbuf": 0.2724,
+          "seed": 0.043,
+          "temp": 0.3727,
+          "spat": 1.2237,
+          "shade": 0.2294
+        },
+        "temp_inv_pct": 0.0,
+        "spat_inv_pct": 56.061859606695094,
+        "roi": {
+          "rmse": 0.4824692649113783,
+          "mae": 0.0884272628923655,
+          "rel_mse": 0.06716289478137025,
+          "psnr_srgb": 20.612247164146975,
+          "mean_lum_est": 0.24781352170934162,
+          "mean_lum_ref": 0.24800876098915933,
+          "energy_ratio": 0.9992127726494862
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 51965,
+          "temp_att": 0,
+          "temp_conv": 0,
+          "temp_inv_ok": 0,
+          "spat_att": 15713,
+          "spat_conv": 9194,
+          "spat_inv_ok": 8809,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "no_spat": {
+        "gpu_ms": 1.6026,
+        "stage_ms": {
+          "gbuf": 0.2724,
+          "seed": 0.0451,
+          "temp": 0.6195,
+          "spat": 0.4393,
+          "shade": 0.2263
+        },
+        "temp_inv_pct": 88.43992415100844,
+        "spat_inv_pct": 0.0,
+        "roi": {
+          "rmse": 1.0084629611943545,
+          "mae": 0.14637966805537578,
+          "rel_mse": 0.16620581000345175,
+          "psnr_srgb": 22.236251244616692,
+          "mean_lum_est": 0.24559042087672814,
+          "mean_lum_ref": 0.24800876098915933,
+          "energy_ratio": 0.9902489730492348
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 51965,
+          "temp_att": 29005,
+          "temp_conv": 25976,
+          "temp_inv_ok": 25652,
+          "spat_att": 0,
+          "spat_conv": 0,
+          "spat_inv_ok": 0,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "ncorr_2": {
+        "gpu_ms": 6.0979,
+        "stage_ms": {
+          "gbuf": 0.2755,
+          "seed": 0.044,
+          "temp": 0.9247,
+          "spat": 4.6264,
+          "shade": 0.2273
+        },
+        "temp_inv_pct": 99.52339883428597,
+        "spat_inv_pct": 99.5140927275406,
+        "roi": {
+          "rmse": 0.7886751943000814,
+          "mae": 0.12351890646757188,
+          "rel_mse": 0.04797622054554546,
+          "psnr_srgb": 25.55933856644058,
+          "mean_lum_est": 0.2450546871760876,
+          "mean_lum_ref": 0.24800876098915933,
+          "energy_ratio": 0.988088832824737
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 51965,
+          "temp_att": 354804,
+          "temp_conv": 353358,
+          "temp_inv_ok": 353113,
+          "spat_att": 705896,
+          "spat_conv": 702839,
+          "spat_inv_ok": 702466,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "taps_1": {
+        "gpu_ms": 2.4663,
+        "stage_ms": {
+          "gbuf": 0.2575,
+          "seed": 0.041,
+          "temp": 0.725,
+          "spat": 1.2124,
+          "shade": 0.2304
+        },
+        "temp_inv_pct": 98.7647395283351,
+        "spat_inv_pct": 98.78561127788569,
+        "roi": {
+          "rmse": 0.9074047168279132,
+          "mae": 0.13683554215976126,
+          "rel_mse": 0.05895455984631512,
+          "psnr_srgb": 23.36046492165867,
+          "mean_lum_est": 0.23965902925011168,
+          "mean_lum_ref": 0.24800876098915933,
+          "energy_ratio": 0.9663329162012441
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 51965,
+          "temp_att": 272736,
+          "temp_conv": 269734,
+          "temp_inv_ok": 269367,
+          "spat_att": 271824,
+          "spat_conv": 268795,
+          "spat_inv_ok": 268523,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "taps_4": {
+        "gpu_ms": 5.3699,
+        "stage_ms": {
+          "gbuf": 0.258,
+          "seed": 0.041,
+          "temp": 0.7363,
+          "spat": 4.1052,
+          "shade": 0.2294
+        },
+        "temp_inv_pct": 99.0928988701697,
+        "spat_inv_pct": 99.09074628756959,
+        "roi": {
+          "rmse": 0.8099019584574587,
+          "mae": 0.12494783363642,
+          "rel_mse": 0.031945139514720354,
+          "psnr_srgb": 25.561166606765298,
+          "mean_lum_est": 0.25155262432703174,
+          "mean_lum_ref": 0.24800876098915933,
+          "energy_ratio": 1.014289266732909
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 51965,
+          "temp_att": 389262,
+          "temp_conv": 386363,
+          "temp_inv_ok": 385731,
+          "spat_att": 1546763,
+          "spat_conv": 1534851,
+          "spat_inv_ok": 1532699,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      }
+    },
+    "curved_ring": {
+      "full_stims": {
+        "gpu_ms": 1.7002,
+        "stage_ms": {
+          "gbuf": 0.2727,
+          "seed": 0.0164,
+          "temp": 0.3512,
+          "spat": 0.8428,
+          "shade": 0.2171
+        },
+        "temp_inv_pct": 95.48102920829155,
+        "spat_inv_pct": 93.453414831413,
+        "roi": {
+          "rmse": 0.33424306571642465,
+          "mae": 0.1176057853654255,
+          "rel_mse": 0.4516899272965721,
+          "psnr_srgb": 15.19756214196595,
+          "mean_lum_est": 0.2800439200267326,
+          "mean_lum_ref": 0.2775720978959255,
+          "energy_ratio": 1.0089051534701947
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9596,
+          "temp_att": 78779,
+          "temp_conv": 75507,
+          "temp_inv_ok": 75219,
+          "spat_att": 150842,
+          "spat_conv": 142093,
+          "spat_inv_ok": 140967,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "no_ift": {
+        "gpu_ms": 1.6443,
+        "stage_ms": {
+          "gbuf": 0.2732,
+          "seed": 0.0164,
+          "temp": 0.3389,
+          "spat": 0.7977,
+          "shade": 0.2181
+        },
+        "temp_inv_pct": 89.4723642595405,
+        "spat_inv_pct": 72.36598200137531,
+        "roi": {
+          "rmse": 0.541362475868964,
+          "mae": 0.25606634378554965,
+          "rel_mse": 1.872831438766004,
+          "psnr_srgb": 9.188137580242383,
+          "mean_lum_est": 0.30108611924134465,
+          "mean_lum_ref": 0.2775720978959255,
+          "energy_ratio": 1.0847132025288637
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9596,
+          "temp_att": 71773,
+          "temp_conv": 65360,
+          "temp_inv_ok": 64217,
+          "spat_att": 133788,
+          "spat_conv": 101219,
+          "spat_inv_ok": 96817,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "no_inv": {
+        "gpu_ms": 1.6179,
+        "stage_ms": {
+          "gbuf": 0.2724,
+          "seed": 0.0174,
+          "temp": 0.3297,
+          "spat": 0.7823,
+          "shade": 0.2161
+        },
+        "temp_inv_pct": 95.58883145839667,
+        "spat_inv_pct": 93.94849870618056,
+        "roi": {
+          "rmse": 0.32491389193919473,
+          "mae": 0.11961080563822456,
+          "rel_mse": 0.43659501923668703,
+          "psnr_srgb": 15.032434224816274,
+          "mean_lum_est": 0.2567371036193272,
+          "mean_lum_ref": 0.2775720978959255,
+          "energy_ratio": 0.9249384414552709
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9596,
+          "temp_att": 78936,
+          "temp_conv": 75454,
+          "temp_inv_ok": 75454,
+          "spat_att": 151103,
+          "spat_conv": 141959,
+          "spat_inv_ok": 141959,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "no_temp": {
+        "gpu_ms": 1.7234,
+        "stage_ms": {
+          "gbuf": 0.2734,
+          "seed": 0.0164,
+          "temp": 0.3727,
+          "spat": 0.8438,
+          "shade": 0.2171
+        },
+        "temp_inv_pct": 0.0,
+        "spat_inv_pct": 80.7751937984496,
+        "roi": {
+          "rmse": 0.46557454387741626,
+          "mae": 0.2902576293582464,
+          "rel_mse": 2.121499839374633,
+          "psnr_srgb": 6.6306308402159795,
+          "mean_lum_est": 0.27372263773255645,
+          "mean_lum_ref": 0.2775720978959255,
+          "energy_ratio": 0.9861316746439968
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9596,
+          "temp_att": 0,
+          "temp_conv": 0,
+          "temp_inv_ok": 0,
+          "spat_att": 16770,
+          "spat_conv": 13877,
+          "spat_inv_ok": 13546,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "no_spat": {
+        "gpu_ms": 1.2954,
+        "stage_ms": {
+          "gbuf": 0.2724,
+          "seed": 0.0164,
+          "temp": 0.3523,
+          "spat": 0.4393,
+          "shade": 0.215
+        },
+        "temp_inv_pct": 95.88574811306793,
+        "spat_inv_pct": 0.0,
+        "roi": {
+          "rmse": 0.4386421295169736,
+          "mae": 0.21871436370634645,
+          "rel_mse": 1.1061705720735502,
+          "psnr_srgb": 9.310457666081629,
+          "mean_lum_est": 0.2776506982327013,
+          "mean_lum_ref": 0.2775720978959255,
+          "energy_ratio": 1.0002831708855882
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9596,
+          "temp_att": 40542,
+          "temp_conv": 39041,
+          "temp_inv_ok": 38874,
+          "spat_att": 0,
+          "spat_conv": 0,
+          "spat_inv_ok": 0,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "ncorr_2": {
+        "gpu_ms": 1.7504,
+        "stage_ms": {
+          "gbuf": 0.2728,
+          "seed": 0.0174,
+          "temp": 0.3625,
+          "spat": 0.8796,
+          "shade": 0.2181
+        },
+        "temp_inv_pct": 96.150982445956,
+        "spat_inv_pct": 94.90657002479627,
+        "roi": {
+          "rmse": 0.30039582813287996,
+          "mae": 0.10115920718445452,
+          "rel_mse": 0.36769034976080756,
+          "psnr_srgb": 16.5364014769038,
+          "mean_lum_est": 0.27717493102256147,
+          "mean_lum_ref": 0.2775720978959255,
+          "energy_ratio": 0.998569139778909
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9596,
+          "temp_att": 79241,
+          "temp_conv": 76339,
+          "temp_inv_ok": 76191,
+          "spat_att": 152039,
+          "spat_conv": 144804,
+          "spat_inv_ok": 144295,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "taps_1": {
+        "gpu_ms": 1.4899,
+        "stage_ms": {
+          "gbuf": 0.2744,
+          "seed": 0.0164,
+          "temp": 0.3502,
+          "spat": 0.6298,
+          "shade": 0.2191
+        },
+        "temp_inv_pct": 95.94872877999842,
+        "spat_inv_pct": 93.85256006355642,
+        "roi": {
+          "rmse": 0.3568750007218739,
+          "mae": 0.1333117477084938,
+          "rel_mse": 0.5408266694800206,
+          "psnr_srgb": 14.00664835973615,
+          "mean_lum_est": 0.27786670860825624,
+          "mean_lum_ref": 0.2775720978959255,
+          "energy_ratio": 1.0010613844639427
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9596,
+          "temp_att": 75754,
+          "temp_conv": 72919,
+          "temp_inv_ok": 72685,
+          "spat_att": 73006,
+          "spat_conv": 69026,
+          "spat_inv_ok": 68518,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "taps_4": {
+        "gpu_ms": 2.1555,
+        "stage_ms": {
+          "gbuf": 0.2734,
+          "seed": 0.0154,
+          "temp": 0.3523,
+          "spat": 1.2954,
+          "shade": 0.2191
+        },
+        "temp_inv_pct": 95.07920878463437,
+        "spat_inv_pct": 93.00469545144536,
+        "roi": {
+          "rmse": 0.31081111121557514,
+          "mae": 0.10426342502215585,
+          "rel_mse": 0.38785277861819667,
+          "psnr_srgb": 16.49181998881169,
+          "mean_lum_est": 0.2809511012047711,
+          "mean_lum_ref": 0.2775720978959255,
+          "energy_ratio": 1.0121734256953758
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9596,
+          "temp_att": 80231,
+          "temp_conv": 76613,
+          "temp_inv_ok": 76283,
+          "spat_att": 304976,
+          "spat_conv": 285861,
+          "spat_inv_ok": 283642,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      }
+    }
+  },
+  "res_scaling": {
+    "curved_ring": {
+      "720p": {
+        "width": 1280,
+        "height": 720,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 1.5851,
+          "median": 1.5844,
+          "std": 0.0028160255680657735,
+          "ci95": 0.006995959914360169
+        },
+        "stage_ms": {
+          "gbuf": 0.2316,
+          "seed": 0.0164,
+          "temp": 0.3369,
+          "spat": 0.7956,
+          "shade": 0.2038
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9332,
+          "temp_att": 36404,
+          "temp_conv": 34989,
+          "temp_inv_ok": 34884,
+          "spat_att": 70125,
+          "spat_conv": 64152,
+          "spat_inv_ok": 63389,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "1080p": {
+        "width": 1920,
+        "height": 1080,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 3.355833333333333,
+          "median": 3.3577,
+          "std": 0.011613067352484213,
+          "ci95": 0.02885078693960449
+        },
+        "stage_ms": {
+          "gbuf": 0.5059,
+          "seed": 0.0164,
+          "temp": 0.7025,
+          "spat": 1.7101,
+          "shade": 0.4229
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9240,
+          "temp_att": 80026,
+          "temp_conv": 77400,
+          "temp_inv_ok": 77108,
+          "spat_att": 154612,
+          "spat_conv": 147470,
+          "spat_inv_ok": 146372,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "1440p": {
+        "width": 2560,
+        "height": 1440,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 5.948899999999999,
+          "median": 6.0088,
+          "std": 0.16938881308988496,
+          "ci95": 0.4208191004216775
+        },
+        "stage_ms": {
+          "gbuf": 0.8284,
+          "seed": 0.0164,
+          "temp": 1.237,
+          "spat": 2.945,
+          "shade": 0.982
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9465,
+          "temp_att": 137695,
+          "temp_conv": 133471,
+          "temp_inv_ok": 132926,
+          "spat_att": 266261,
+          "spat_conv": 258533,
+          "spat_inv_ok": 257405,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "4K": {
+        "width": 3840,
+        "height": 2160,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 12.484666666666667,
+          "median": 12.4805,
+          "std": 0.023923698153365352,
+          "ci95": 0.059434557406790975
+        },
+        "stage_ms": {
+          "gbuf": 1.8708,
+          "seed": 0.0174,
+          "temp": 2.6081,
+          "spat": 6.3805,
+          "shade": 1.6036
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 9465,
+          "temp_att": 287527,
+          "temp_conv": 279797,
+          "temp_inv_ok": 278606,
+          "spat_att": 557466,
+          "spat_conv": 549454,
+          "spat_inv_ok": 548076,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      }
+    },
+    "glass_sphere": {
+      "720p": {
+        "width": 1280,
+        "height": 720,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 3.2167333333333334,
+          "median": 3.198,
+          "std": 0.07205028336747427,
+          "ci95": 0.17899727189031256
+        },
+        "stage_ms": {
+          "gbuf": 0.2181,
+          "seed": 0.0389,
+          "temp": 0.6042,
+          "spat": 2.1289,
+          "shade": 0.2079
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 52061,
+          "temp_att": 114328,
+          "temp_conv": 112774,
+          "temp_inv_ok": 112601,
+          "spat_att": 228062,
+          "spat_conv": 224213,
+          "spat_inv_ok": 223727,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "1080p": {
+        "width": 1920,
+        "height": 1080,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 6.870233333333334,
+          "median": 6.6229,
+          "std": 0.5393564065933893,
+          "ci95": 1.3399437288037306
+        },
+        "stage_ms": {
+          "gbuf": 0.5066,
+          "seed": 0.0451,
+          "temp": 1.0977,
+          "spat": 4.5435,
+          "shade": 0.4301
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 52221,
+          "temp_att": 174145,
+          "temp_conv": 170678,
+          "temp_inv_ok": 170383,
+          "spat_att": 347607,
+          "spat_conv": 341248,
+          "spat_inv_ok": 340728,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "1440p": {
+        "width": 2560,
+        "height": 1440,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 10.140966666666666,
+          "median": 10.0084,
+          "std": 0.33371943805138654,
+          "ci95": 0.8290719508111266
+        },
+        "stage_ms": {
+          "gbuf": 0.8252,
+          "seed": 0.042,
+          "temp": 1.6579,
+          "spat": 6.7451,
+          "shade": 0.7383
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 52206,
+          "temp_att": 240974,
+          "temp_conv": 235072,
+          "temp_inv_ok": 234490,
+          "spat_att": 481073,
+          "spat_conv": 472083,
+          "spat_inv_ok": 471257,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "4K": {
+        "width": 3840,
+        "height": 2160,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 18.3864,
+          "median": 18.3638,
+          "std": 0.07877029897112206,
+          "ci95": 0.19569206341498127
+        },
+        "stage_ms": {
+          "gbuf": 1.8723,
+          "seed": 0.0451,
+          "temp": 3.0566,
+          "spat": 11.7617,
+          "shade": 1.6282
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 52061,
+          "temp_att": 358913,
+          "temp_conv": 346504,
+          "temp_inv_ok": 345361,
+          "spat_att": 713913,
+          "spat_conv": 702073,
+          "spat_inv_ok": 700715,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      }
+    },
+    "oil_lamp": {
+      "720p": {
+        "width": 1280,
+        "height": 720,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 2.5501,
+          "median": 2.5518,
+          "std": 0.0038431757701150853,
+          "ci95": 0.009547748406997923
+        },
+        "stage_ms": {
+          "gbuf": 0.2181,
+          "seed": 0.0143,
+          "temp": 0.3953,
+          "spat": 1.7254,
+          "shade": 0.1987
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 1735,
+          "temp_att": 231843,
+          "temp_conv": 231348,
+          "temp_inv_ok": 231003,
+          "spat_att": 458156,
+          "spat_conv": 456344,
+          "spat_inv_ok": 455633,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "1080p": {
+        "width": 1920,
+        "height": 1080,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 6.010866666666666,
+          "median": 5.9039,
+          "std": 0.19338165200797441,
+          "ci95": 0.4804254268720253
+        },
+        "stage_ms": {
+          "gbuf": 0.5054,
+          "seed": 0.0154,
+          "temp": 0.7711,
+          "spat": 4.1994,
+          "shade": 0.4127
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 1701,
+          "temp_att": 292160,
+          "temp_conv": 291596,
+          "temp_inv_ok": 291118,
+          "spat_att": 580423,
+          "spat_conv": 578938,
+          "spat_inv_ok": 578591,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "1440p": {
+        "width": 2560,
+        "height": 1440,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 9.604366666666666,
+          "median": 9.4964,
+          "std": 0.24582640894202867,
+          "ci95": 0.6107159403495068
+        },
+        "stage_ms": {
+          "gbuf": 0.8846,
+          "seed": 0.0154,
+          "temp": 1.3363,
+          "spat": 6.5526,
+          "shade": 0.7076
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 1735,
+          "temp_att": 338412,
+          "temp_conv": 338005,
+          "temp_inv_ok": 337557,
+          "spat_att": 675274,
+          "spat_conv": 674294,
+          "spat_inv_ok": 674117,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      },
+      "4K": {
+        "width": 3840,
+        "height": 2160,
+        "gpu_ms": {
+          "n": 3,
+          "mean": 16.045233333333336,
+          "median": 15.6068,
+          "std": 0.7656326556079843,
+          "ci95": 1.9020904598666895
+        },
+        "stage_ms": {
+          "gbuf": 1.8719,
+          "seed": 0.0143,
+          "temp": 2.4863,
+          "spat": 9.6829,
+          "shade": 1.5514
+        },
+        "diag": {
+          "photons_shot": 65536,
+          "photons_hit": 1701,
+          "temp_att": 375513,
+          "temp_conv": 375023,
+          "temp_inv_ok": 374282,
+          "spat_att": 748969,
+          "spat_conv": 747862,
+          "spat_inv_ok": 747776,
+          "cusp_damped": 0,
+          "nan_guarded": 0
+        }
+      }
+    }
+  },
+  "gpu_end": {
+    "name": "NVIDIA GeForce RTX 4090",
+    "clock_mhz": 2745.0,
+    "power_w": 105.23,
+    "temp_c": 43.19,
+    "util_pct": 1.0,
+    "contended_warning": false
+  }
+}

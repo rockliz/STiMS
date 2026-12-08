@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#1a1a1a;} .grid{stroke:#e2e6ec;stroke-width:1;} .axis{stroke:#222;stroke-width:1.5;}</style>
+<rect width="720" height="440" fill="#ffffff"/>
+<text x="360.0" y="28" text-anchor="middle" font-size="16" font-weight="bold">Curved-Surface Virtual-Image MV Error vs. Roughness</text>
+<line x1="78" y1="382.0" x2="692" y2="382.0" class="grid"/>
+<text x="70" y="386.0" text-anchor="end" font-size="12">0.0204</text>
+<line x1="78" y1="298.5" x2="692" y2="298.5" class="grid"/>
+<text x="70" y="302.5" text-anchor="end" font-size="12">0.106</text>
+<line x1="78" y1="215.0" x2="692" y2="215.0" class="grid"/>
+<text x="70" y="219.0" text-anchor="end" font-size="12">0.548</text>
+<line x1="78" y1="131.5" x2="692" y2="131.5" class="grid"/>
+<text x="70" y="135.5" text-anchor="end" font-size="12">2.83</text>
+<line x1="78" y1="48.0" x2="692" y2="48.0" class="grid"/>
+<text x="70" y="52.0" text-anchor="end" font-size="12">14.7</text>
+<line x1="78.0" y1="48" x2="78.0" y2="382" class="grid"/>
+<text x="78.0" y="402" text-anchor="middle" font-size="12">0</text>
+<line x1="231.5" y1="48" x2="231.5" y2="382" class="grid"/>
+<text x="231.5" y="402" text-anchor="middle" font-size="12">0.0625</text>
+<line x1="385.0" y1="48" x2="385.0" y2="382" class="grid"/>
+<text x="385.0" y="402" text-anchor="middle" font-size="12">0.125</text>
+<line x1="538.5" y1="48" x2="538.5" y2="382" class="grid"/>
+<text x="538.5" y="402" text-anchor="middle" font-size="12">0.188</text>
+<line x1="692.0" y1="48" x2="692.0" y2="382" class="grid"/>
+<text x="692.0" y="402" text-anchor="middle" font-size="12">0.25</text>
+<rect x="78" y="48" width="614" height="334" fill="none" class="axis"/>
+<text x="385.0" y="428" text-anchor="middle" font-size="13" font-weight="bold">GGX Roughness (alpha)</text>
+<text x="18" y="215.0" text-anchor="middle" font-size="13" font-weight="bold" transform="rotate(-90 18 215.0)">Median Optical Flow Error (pixels)</text>
+<polyline fill="none" stroke="#7f7f7f" stroke-width="2.4" points="78.0,146.1 151.7,146.0 274.5,146.1 446.4,146.4 692.0,147.1"/>
+<circle cx="78.0" cy="146.1" r="3.8" fill="#7f7f7f"/>
+<circle cx="151.7" cy="146.0" r="3.8" fill="#7f7f7f"/>
+<circle cx="274.5" cy="146.1" r="3.8" fill="#7f7f7f"/>
+<circle cx="446.4" cy="146.4" r="3.8" fill="#7f7f7f"/>
+<circle cx="692.0" cy="147.1" r="3.8" fill="#7f7f7f"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2.4" points="78.0,71.8 151.7,71.8 274.5,71.7 446.4,71.5 692.0,71.0"/>
+<circle cx="78.0" cy="71.8" r="3.8" fill="#d62728"/>
+<circle cx="151.7" cy="71.8" r="3.8" fill="#d62728"/>
+<circle cx="274.5" cy="71.7" r="3.8" fill="#d62728"/>
+<circle cx="446.4" cy="71.5" r="3.8" fill="#d62728"/>
+<circle cx="692.0" cy="71.0" r="3.8" fill="#d62728"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2.4" points="78.0,186.8 151.7,187.2 274.5,188.1 446.4,189.3 692.0,190.9"/>
+<circle cx="78.0" cy="186.8" r="3.8" fill="#ff7f0e"/>
+<circle cx="151.7" cy="187.2" r="3.8" fill="#ff7f0e"/>
+<circle cx="274.5" cy="188.1" r="3.8" fill="#ff7f0e"/>
+<circle cx="446.4" cy="189.3" r="3.8" fill="#ff7f0e"/>
+<circle cx="692.0" cy="190.9" r="3.8" fill="#ff7f0e"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2.4" points="78.0,356.2 151.7,356.4 274.5,357.0 446.4,357.8 692.0,359.0"/>
+<circle cx="78.0" cy="356.2" r="3.8" fill="#1f77b4"/>
+<circle cx="151.7" cy="356.4" r="3.8" fill="#1f77b4"/>
+<circle cx="274.5" cy="357.0" r="3.8" fill="#1f77b4"/>
+<circle cx="446.4" cy="357.8" r="3.8" fill="#1f77b4"/>
+<circle cx="692.0" cy="359.0" r="3.8" fill="#1f77b4"/>
+<rect x="482" y="62" width="200" height="84" fill="#ffffff" fill-opacity="0.92" stroke="#cccccc"/>
+<line x1="490" y1="74" x2="512" y2="74" stroke="#7f7f7f" stroke-width="2.5"/>
+<text x="518" y="78" font-size="12">Primary Surface</text>
+<line x1="490" y1="92" x2="512" y2="92" stroke="#d62728" stroke-width="2.5"/>
+<text x="518" y="96" font-size="12">Planar Virtual</text>
+<line x1="490" y1="110" x2="512" y2="110" stroke="#ff7f0e" stroke-width="2.5"/>
+<text x="518" y="114" font-size="12">Zeng et al. (2021)</text>
+<line x1="490" y1="128" x2="512" y2="128" stroke="#1f77b4" stroke-width="2.5"/>
+<text x="518" y="132" font-size="12">STiMS 2x2 IFT (Ours)</text>
+</svg>

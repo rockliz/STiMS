@@ -1,0 +1,181 @@
+% AUTO-GENERATED FROM experiments/results/*.json — DO NOT EDIT BY HAND
+\begin{table}[t]
+\centering
+\caption{Statistical unbiasedness verification across $N=32$ independent seeds (512$\times$512, caustics-only, frame 7) against 33.6M-photon ground truth.}
+\label{tab:unbiased}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Scene & Estimator & Whole Rel. & Whole $z$ & ROI Rel. & ROI $z$ \\
+\midrule
+glass sphere & STiMS (Inv ON) & -1.16\% & -2.21 & -1.17\% & -2.22 \\
+glass sphere & STiMS (No Inv) & -5.04\% & -9.25 & -5.06\% & -9.25 \\
+glass sphere & Light Tracing & -0.06\% & -2.28 & -0.06\% & -2.22 \\
+curved ring & STiMS (Inv ON) & +0.81\% & +4.06 & +0.99\% & +4.43 \\
+curved ring & STiMS (No Inv) & -4.77\% & -24.53 & -5.56\% & -25.92 \\
+curved ring & Light Tracing & -0.06\% & -1.22 & -0.04\% & -0.68 \\
+oil lamp & STiMS (Inv ON) & -2.37\% & -4.84 & -3.31\% & -5.50 \\
+oil lamp & STiMS (No Inv) & -1.07\% & -2.15 & -2.44\% & -4.06 \\
+oil lamp & Light Tracing & -0.19\% & -0.90 & -0.04\% & -0.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Quantitative comparison against state-of-the-art baselines on RTX 4090 (1024$\times$1024, animated frame 11, 6-run median GPU ms $\pm$ 95\% CI). Efficiency $\text{FoM} = (\text{RelMSE}_{\text{ROI}} \cdot t_{\text{ms}})^{-1}$ (higher is better).}
+\label{tab:sota}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Scene & Method & GPU (ms) & ROI RMSE & ROI RelMSE & sRGB PSNR & FoM $\uparrow$ \\
+\midrule
+glass sphere & Path Tracing (4 SPP) & 1.47 $\pm$ 0.00 & 2.6718 & 24.5089 & 12.69 & 0.0 \\
+glass sphere & ReSTIR PT & 1.06 $\pm$ 0.00 & 5.0614 & 57.8491 & 11.85 & 0.0 \\
+glass sphere & Light Tracing (65K) & 0.46 $\pm$ 0.00 & 0.3867 & 0.1980 & 18.29 & 11.0 \\
+glass sphere & Light Tracing (524K) & 0.65 $\pm$ 0.02 & 0.1398 & 0.0247 & 23.64 & 61.9 \\
+glass sphere & SPPM (r = 2.5 cm) & 12.20 $\pm$ 0.64 & 0.1701 & 0.0826 & 26.35 & 1.0 \\
+glass sphere & SPPM (r = 4.5 cm) & 12.42 $\pm$ 0.31 & 0.8494 & 0.2232 & 22.83 & 0.4 \\
+glass sphere & SMS (Bounded-64) & 6.02 $\pm$ 1.31 & 8.9211 & 41.3461 & 13.21 & 0.0 \\
+glass sphere & SSP-SMS+ReSTIR (Tile) & 7.38 $\pm$ 0.37 & 2.7019 & 5.2395 & 18.27 & 0.0 \\
+glass sphere & ReSTIR BDPT (Reconn.) & 1.41 $\pm$ 0.04 & 0.3902 & 0.1502 & 18.87 & 4.7 \\
+glass sphere & STiMS (1 corr., Ours) & 3.55 $\pm$ 0.12 & 0.8882 & 0.0477 & 23.62 & 5.9 \\
+glass sphere & STiMS (2 corr., Ours) & 5.87 $\pm$ 0.23 & 0.8639 & 0.0687 & 24.55 & 2.5 \\
+\midrule
+curved ring & Path Tracing (4 SPP) & 1.59 $\pm$ 0.00 & 2.7180 & 30.4249 & 12.44 & 0.0 \\
+curved ring & ReSTIR PT & 1.02 $\pm$ 0.00 & 5.8292 & 114.3324 & 12.39 & 0.0 \\
+curved ring & Light Tracing (65K) & 0.43 $\pm$ 0.00 & 0.6760 & 5.6499 & 5.51 & 0.4 \\
+curved ring & Light Tracing (524K) & 0.48 $\pm$ 0.00 & 0.2387 & 0.6822 & 10.17 & 3.1 \\
+curved ring & SPPM (r = 2.5 cm) & 1.52 $\pm$ 0.02 & 0.0899 & 0.0430 & 24.61 & 15.3 \\
+curved ring & SPPM (r = 4.5 cm) & 2.64 $\pm$ 0.04 & 0.1326 & 0.0759 & 21.84 & 5.0 \\
+curved ring & SMS (Bounded-64) & 0.95 $\pm$ 0.03 & 44.3667 & 2775.0282 & 5.11 & 0.0 \\
+curved ring & SSP-SMS+ReSTIR (Tile) & 1.20 $\pm$ 0.01 & 1.6825 & 13.7480 & 8.87 & 0.1 \\
+curved ring & ReSTIR BDPT (Reconn.) & 1.44 $\pm$ 0.00 & 0.5818 & 3.2933 & 6.41 & 0.2 \\
+curved ring & STiMS (1 corr., Ours) & 1.70 $\pm$ 0.01 & 0.3305 & 0.4354 & 15.20 & 1.3 \\
+curved ring & STiMS (2 corr., Ours) & 1.74 $\pm$ 0.01 & 0.3026 & 0.3619 & 16.47 & 1.6 \\
+\midrule
+oil lamp & Path Tracing (4 SPP) & 1.45 $\pm$ 0.04 & 0.7677 & 18.6912 & 17.25 & 0.0 \\
+oil lamp & ReSTIR PT & 0.99 $\pm$ 0.02 & 1.3579 & 32.4279 & 18.00 & 0.0 \\
+oil lamp & Light Tracing (65K) & 0.43 $\pm$ 0.00 & 0.1798 & 2.2297 & 20.26 & 1.1 \\
+oil lamp & Light Tracing (524K) & 0.48 $\pm$ 0.00 & 0.0625 & 0.2859 & 18.80 & 7.3 \\
+oil lamp & SPPM (r = 2.5 cm) & 0.54 $\pm$ 0.01 & 0.0297 & 0.0081 & 28.44 & 228.2 \\
+oil lamp & SPPM (r = 4.5 cm) & 0.66 $\pm$ 0.01 & 0.0334 & 0.0073 & 27.63 & 208.9 \\
+oil lamp & SMS (Bounded-64) & 2.56 $\pm$ 0.06 & 0.0622 & 0.2187 & 18.95 & 1.8 \\
+oil lamp & SSP-SMS+ReSTIR (Tile) & 2.62 $\pm$ 0.02 & 0.2604 & 6.5763 & 22.25 & 0.1 \\
+oil lamp & ReSTIR BDPT (Reconn.) & 1.38 $\pm$ 0.12 & 0.1430 & 1.3656 & 20.46 & 0.5 \\
+oil lamp & STiMS (1 corr., Ours) & 2.38 $\pm$ 0.01 & 0.0831 & 0.0813 & 24.52 & 5.2 \\
+oil lamp & STiMS (2 corr., Ours) & 2.46 $\pm$ 0.02 & 0.0828 & 0.0768 & 24.60 & 5.3 \\
+\midrule
+water pool & Path Tracing (4 SPP) & 1.56 $\pm$ 0.00 & 2.0192 & 106.6927 & 9.31 & 0.0 \\
+water pool & ReSTIR PT & 1.09 $\pm$ 0.24 & 4.3635 & 514.3252 & 8.23 & 0.0 \\
+water pool & Light Tracing (65K) & 0.43 $\pm$ 0.00 & 0.7521 & 16.8333 & 6.12 & 0.1 \\
+water pool & Light Tracing (524K) & 0.50 $\pm$ 0.01 & 0.2679 & 2.1339 & 7.50 & 0.9 \\
+water pool & SPPM (r = 2.5 cm) & 0.70 $\pm$ 0.00 & 0.0396 & 0.0464 & 22.84 & 30.8 \\
+water pool & SPPM (r = 4.5 cm) & 1.30 $\pm$ 0.17 & 0.0359 & 0.0384 & 23.59 & 20.1 \\
+water pool & SMS (Bounded-64) & 3.17 $\pm$ 0.43 & 0.3732 & 4.0239 & 8.53 & 0.1 \\
+water pool & SSP-SMS+ReSTIR (Tile) & 2.89 $\pm$ 0.01 & 0.1045 & 0.3130 & 14.83 & 1.1 \\
+water pool & ReSTIR BDPT (Reconn.) & 1.40 $\pm$ 0.01 & 0.7464 & 16.3138 & 6.12 & 0.0 \\
+water pool & STiMS (1 corr., Ours) & 2.72 $\pm$ 0.02 & 0.4362 & 5.6283 & 6.43 & 0.1 \\
+water pool & STiMS (2 corr., Ours) & 2.64 $\pm$ 0.12 & 0.4363 & 5.6327 & 6.43 & 0.1 \\
+\midrule
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Component ablation study on RTX 4090 (1024$\times$1024, frame 11, 65K sparks).}
+\label{tab:ablation}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Scene & Variant & ms & tInv & sInv & RelMSE & $E_{\text{rat}}$ \\
+\midrule
+glass sphere & Full STiMS (1c, 2t) & 3.60 & 99.0\% & 99.0\% & 0.0421 & 0.994 \\
+glass sphere & 2 Correctors & 6.10 & 99.5\% & 99.5\% & 0.0480 & 0.988 \\
+glass sphere & No IFT (Direct Newton) & 2.85 & 93.1\% & 86.4\% & 0.1097 & 0.997 \\
+glass sphere & No Invertibility & 2.48 & 99.2\% & 99.2\% & 0.0400 & 0.938 \\
+glass sphere & No Temporal & 2.14 & 0.0\% & 56.1\% & 0.0672 & 0.999 \\
+glass sphere & No Spatial & 1.60 & 88.4\% & 0.0\% & 0.1662 & 0.990 \\
+glass sphere & 1 Spatial Tap & 2.47 & 98.8\% & 98.8\% & 0.0590 & 0.966 \\
+glass sphere & 4 Spatial Taps & 5.37 & 99.1\% & 99.1\% & 0.0319 & 1.014 \\
+\midrule
+curved ring & Full STiMS (1c, 2t) & 1.70 & 95.5\% & 93.5\% & 0.4517 & 1.009 \\
+curved ring & 2 Correctors & 1.75 & 96.2\% & 94.9\% & 0.3677 & 0.999 \\
+curved ring & No IFT (Direct Newton) & 1.64 & 89.5\% & 72.4\% & 1.8728 & 1.085 \\
+curved ring & No Invertibility & 1.62 & 95.6\% & 93.9\% & 0.4366 & 0.925 \\
+curved ring & No Temporal & 1.72 & 0.0\% & 80.8\% & 2.1215 & 0.986 \\
+curved ring & No Spatial & 1.30 & 95.9\% & 0.0\% & 1.1062 & 1.000 \\
+curved ring & 1 Spatial Tap & 1.49 & 95.9\% & 93.9\% & 0.5408 & 1.001 \\
+curved ring & 4 Spatial Taps & 2.16 & 95.1\% & 93.0\% & 0.3879 & 1.012 \\
+\midrule
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Idle RTX 4090 resolution scaling of full-screen uncompacted STiMS (median GPU ms across 3 runs, with per-pass breakdown from the median run).}
+\label{tab:scaling}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Scene & Res & Total & G-Buf & Seed & Temp & Spat & Shade \\
+\midrule
+curved ring & 720p & 1.58 & 0.23 & 0.02 & 0.34 & 0.80 & 0.20 \\
+curved ring & 1080p & 3.36 & 0.51 & 0.02 & 0.70 & 1.71 & 0.42 \\
+curved ring & 1440p & 6.01 & 0.83 & 0.02 & 1.24 & 2.94 & 0.98 \\
+curved ring & 4K & 12.48 & 1.87 & 0.02 & 2.61 & 6.38 & 1.60 \\
+\midrule
+glass sphere & 720p & 3.20 & 0.22 & 0.04 & 0.60 & 2.13 & 0.21 \\
+glass sphere & 1080p & 6.62 & 0.51 & 0.05 & 1.10 & 4.54 & 0.43 \\
+glass sphere & 1440p & 10.01 & 0.83 & 0.04 & 1.66 & 6.75 & 0.74 \\
+glass sphere & 4K & 18.36 & 1.87 & 0.05 & 3.06 & 11.76 & 1.63 \\
+\midrule
+oil lamp & 720p & 2.55 & 0.22 & 0.01 & 0.40 & 1.73 & 0.20 \\
+oil lamp & 1080p & 5.90 & 0.51 & 0.02 & 0.77 & 4.20 & 0.41 \\
+oil lamp & 1440p & 9.50 & 0.88 & 0.02 & 1.34 & 6.55 & 0.71 \\
+oil lamp & 4K & 15.61 & 1.87 & 0.01 & 2.49 & 9.68 & 1.55 \\
+\midrule
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Curved-surface specular motion vector accuracy (1280$\times$720, orbiting camera + rotating torus/sphere) across roughness $\alpha$.}
+\label{tab:mv}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+$\alpha$ & MV Method & Med Err (px) & Mean Err (px) & P95 (px) & Warp PSNR (dB) \\
+\midrule
+0.00 & Primary & 2.124 & 2.357 & 4.17 & 19.70 \\
+0.00 & Planar & 9.181 & 8.170 & 13.43 & 16.26 \\
+0.00 & Zeng 2021 & 0.953 & 1.462 & 3.66 & 20.38 \\
+0.00 & STiMS IFT & 0.034 & 0.224 & 0.13 & 20.78 \\
+\midrule
+0.03 & Primary & 2.128 & 2.350 & 4.17 & 16.91 \\
+0.03 & Planar & 9.177 & 8.179 & 13.43 & 15.73 \\
+0.03 & Zeng 2021 & 0.947 & 1.455 & 3.63 & 16.87 \\
+0.03 & STiMS IFT & 0.034 & 0.226 & 0.13 & 16.92 \\
+\midrule
+0.08 & Primary & 2.127 & 2.330 & 4.09 & 14.73 \\
+0.08 & Planar & 9.191 & 8.225 & 13.44 & 14.36 \\
+0.08 & Zeng 2021 & 0.930 & 1.433 & 3.48 & 14.70 \\
+0.08 & STiMS IFT & 0.033 & 0.231 & 0.13 & 14.73 \\
+\midrule
+0.15 & Primary & 2.114 & 2.300 & 4.01 & 13.26 \\
+0.15 & Planar & 9.234 & 8.302 & 13.48 & 13.12 \\
+0.15 & Zeng 2021 & 0.907 & 1.403 & 3.28 & 13.25 \\
+0.15 & STiMS IFT & 0.033 & 0.240 & 0.12 & 13.29 \\
+\midrule
+0.25 & Primary & 2.084 & 2.275 & 3.93 & 12.17 \\
+0.25 & Planar & 9.315 & 8.424 & 13.52 & 12.11 \\
+0.25 & Zeng 2021 & 0.880 & 1.380 & 3.09 & 12.16 \\
+0.25 & STiMS IFT & 0.032 & 0.254 & 0.12 & 12.17 \\
+\midrule
+\bottomrule
+\end{tabular}
+\end{table}
+

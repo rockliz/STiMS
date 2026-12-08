@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 524" width="920" height="524">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== COLUMN HEADERS ==================== -->
+  <rect x="10" y="6" width="442" height="28" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="231" y="24" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#991b1b">&#10007;  Existing Zeroth-Order Baselines (Why They Fail)</text>
+
+  <rect x="468" y="6" width="442" height="28" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="689" y="24" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">&#10003;  Our First-Order Manifold Continuation (The Fix)</text>
+
+  <!-- ==================== ROW 1 CARDS (CAUSTIC SHIFT) ==================== -->
+  <rect x="10" y="42" width="442" height="234" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="468" y="42" width="442" height="234" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+
+  <!-- === PANEL (a): OLD ZEROTH-ORDER RECONNECTION === -->
+  <text x="24" y="61" font-family="sans-serif" font-size="11.2" font-weight="bold" fill="#0f172a">(a) Caustics — Zeroth-Order Reconnection Shift (Old)</text>
+
+  <!-- Specular mesh surface -->
+  <path d="M 70.0 93.2 L 78.0 95.8 L 86.0 98.2 L 94.0 100.5 L 102.0 102.7 L 110.0 104.7 L 118.0 106.6 L 126.0 108.3 L 134.0 109.9 L 142.0 111.3 L 150.0 112.6 L 158.0 113.8 L 166.0 114.8 L 174.0 115.7 L 182.0 116.4 L 190.0 117.0 L 198.0 117.5 L 206.0 117.8 L 214.0 118.0 L 222.0 118.0 L 230.0 117.9 L 238.0 117.6 L 246.0 117.3 L 254.0 116.7 L 262.0 116.1 L 270.0 115.2 L 278.0 114.3 L 286.0 113.2 L 294.0 112.0 L 302.0 110.6 L 310.0 109.1 L 318.0 107.4 L 326.0 105.6 L 334.0 103.7 L 342.0 101.6 L 350.0 99.4 L 358.0 97.1 L 366.0 94.6 L 366.0 82.6 L 358.0 85.1 L 350.0 87.4 L 342.0 89.6 L 334.0 91.7 L 326.0 93.6 L 318.0 95.4 L 310.0 97.1 L 302.0 98.6 L 294.0 100.0 L 286.0 101.2 L 278.0 102.3 L 270.0 103.2 L 262.0 104.1 L 254.0 104.7 L 246.0 105.3 L 238.0 105.6 L 230.0 105.9 L 222.0 106.0 L 214.0 106.0 L 206.0 105.8 L 198.0 105.5 L 190.0 105.0 L 182.0 104.4 L 174.0 103.7 L 166.0 102.8 L 158.0 101.8 L 150.0 100.6 L 142.0 99.3 L 134.0 97.9 L 126.0 96.3 L 118.0 94.6 L 110.0 92.7 L 102.0 90.7 L 94.0 88.5 L 86.0 86.2 L 78.0 83.8 L 70.0 81.2 Z" fill="#cbd5e1" opacity="0.5"/>
+  <path d="M 70.0 93.2 L 78.0 95.8 L 86.0 98.2 L 94.0 100.5 L 102.0 102.7 L 110.0 104.7 L 118.0 106.6 L 126.0 108.3 L 134.0 109.9 L 142.0 111.3 L 150.0 112.6 L 158.0 113.8 L 166.0 114.8 L 174.0 115.7 L 182.0 116.4 L 190.0 117.0 L 198.0 117.5 L 206.0 117.8 L 214.0 118.0 L 222.0 118.0 L 230.0 117.9 L 238.0 117.6 L 246.0 117.3 L 254.0 116.7 L 262.0 116.1 L 270.0 115.2 L 278.0 114.3 L 286.0 113.2 L 294.0 112.0 L 302.0 110.6 L 310.0 109.1 L 318.0 107.4 L 326.0 105.6 L 334.0 103.7 L 342.0 101.6 L 350.0 99.4 L 358.0 97.1 L 366.0 94.6" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <polyline points="76.0,95.2 146.0,112.0 220.0,118.0 296.0,111.6 368.0,93.9" fill="none" stroke="#1e293b" stroke-width="2.1"/>
+  <text x="58" y="80" font-family="sans-serif" font-size="9.2" fill="#475569">Curved specular mesh</text>
+
+  <!-- Light L -->
+  <circle cx="342.0" cy="204.0" r="9" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6"/>
+  <text x="355.0" y="208.0" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#1e293b">Light</text>
+
+  <!-- Ground receiver -->
+  <line x1="28" y1="224.0" x2="436" y2="224.0" stroke="#475569" stroke-width="1.8"/>
+
+  <!-- Source valid path (slate gray) -->
+  <line x1="90.7" y1="224.0" x2="226.0" y2="118.0" stroke="#94a3b8" stroke-width="1.6"/>
+  <line x1="226.0" y1="118.0" x2="334.0" y2="200.0" stroke="#94a3b8" stroke-width="1.6"/>
+  <circle cx="90.7" cy="224.0" r="4.0" fill="#64748b"/>
+  <text x="64.7" y="238.0" font-family="sans-serif" font-size="9.3" fill="#475569">Source x&#8320;,a</text>
+
+  <!-- Normal at x1a -->
+  <line x1="226.0" y1="118.0" x2="226.5" y2="158.0" stroke="#475569" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="216.5" y="168.0" font-family="sans-serif" font-size="9" font-style="italic" fill="#475569">n</text>
+
+  <!-- Shift arrow on ground -->
+  <line x1="96.7" y1="224.0" x2="218.9" y2="224.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="151.3" y="218.0" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#334155">&#x0394;q</text>
+
+  <!-- Target pixel x0b -->
+  <circle cx="225.9" cy="224.0" r="4.4" fill="#dc2626"/>
+  <text x="201.9" y="238.0" font-family="sans-serif" font-size="9.3" font-weight="bold" fill="#b91c1c">Target x&#8320;,b</text>
+
+  <!-- BROKEN pinned path in RED (x0b -> pa -> L) -->
+  <line x1="225.9" y1="224.0" x2="226.0" y2="118.0" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="6,3.5"/>
+  <line x1="226.0" y1="118.0" x2="334.0" y2="200.0" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="6,3.5"/>
+
+  <!-- Red unequal angle arcs at x1a (both rays are on the RIGHT side of normal n!) -->
+  <path d="M 226.3 142.0 A 24.0 24.0 0 0 1 226.0 142.0" fill="none" stroke="#dc2626" stroke-width="1.9"/>
+  <path d="M 253.3 138.2 A 34.0 34.0 0 0 1 226.4 152.0" fill="none" stroke="#dc2626" stroke-width="1.9"/>
+
+  <!-- Pinned vertex marker -->
+  <circle cx="226.0" cy="118.0" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="202.0" y="100.0" font-family="sans-serif" font-size="9.6" font-weight="bold" fill="#b91c1c">x&#8321;,a pinned!</text>
+
+  <!-- Explicit red angle mismatch callout in clear open space to the right -->
+  <text x="292.0" y="144.0" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#b91c1c">&#952;&#7522; &#x2260; &#952;&#7523;</text>
+  <text x="292.0" y="156.0" font-family="sans-serif" font-size="8.9" fill="#991b1b">(broken reflection)</text>
+
+  <!-- Bottom red summary strip -->
+  <rect x="22" y="248" width="418" height="20" rx="4" fill="#fee2e2" stroke="#fca5a5" stroke-width="0.9"/>
+  <text x="32" y="261.5" font-family="sans-serif" font-size="9.2" fill="#7f1d1d"><tspan font-weight="bold">&#10007; Mistake:</tspan> Pinning x&#8321;,a violates reflection / Snell's law &#x2192; BSDF drops to 0</text>
+
+
+  <!-- === PANEL (b): OUR FIRST-ORDER MANIFOLD CONTINUATION === -->
+  <text x="482" y="61" font-family="sans-serif" font-size="11.2" font-weight="bold" fill="#0f172a">(b) Caustics — First-Order Manifold Continuation (Ours)</text>
+
+  <!-- Specular mesh surface -->
+  <path d="M 528.0 93.2 L 536.0 95.8 L 544.0 98.2 L 552.0 100.5 L 560.0 102.7 L 568.0 104.7 L 576.0 106.6 L 584.0 108.3 L 592.0 109.9 L 600.0 111.3 L 608.0 112.6 L 616.0 113.8 L 624.0 114.8 L 632.0 115.7 L 640.0 116.4 L 648.0 117.0 L 656.0 117.5 L 664.0 117.8 L 672.0 118.0 L 680.0 118.0 L 688.0 117.9 L 696.0 117.6 L 704.0 117.3 L 712.0 116.7 L 720.0 116.1 L 728.0 115.2 L 736.0 114.3 L 744.0 113.2 L 752.0 112.0 L 760.0 110.6 L 768.0 109.1 L 776.0 107.4 L 784.0 105.6 L 792.0 103.7 L 800.0 101.6 L 808.0 99.4 L 816.0 97.1 L 824.0 94.6 L 824.0 82.6 L 816.0 85.1 L 808.0 87.4 L 800.0 89.6 L 792.0 91.7 L 784.0 93.6 L 776.0 95.4 L 768.0 97.1 L 760.0 98.6 L 752.0 100.0 L 744.0 101.2 L 736.0 102.3 L 728.0 103.2 L 720.0 104.1 L 712.0 104.7 L 704.0 105.3 L 696.0 105.6 L 688.0 105.9 L 680.0 106.0 L 672.0 106.0 L 664.0 105.8 L 656.0 105.5 L 648.0 105.0 L 640.0 104.4 L 632.0 103.7 L 624.0 102.8 L 616.0 101.8 L 608.0 100.6 L 600.0 99.3 L 592.0 97.9 L 584.0 96.3 L 576.0 94.6 L 568.0 92.7 L 560.0 90.7 L 552.0 88.5 L 544.0 86.2 L 536.0 83.8 L 528.0 81.2 Z" fill="#cbd5e1" opacity="0.5"/>
+  <path d="M 528.0 93.2 L 536.0 95.8 L 544.0 98.2 L 552.0 100.5 L 560.0 102.7 L 568.0 104.7 L 576.0 106.6 L 584.0 108.3 L 592.0 109.9 L 600.0 111.3 L 608.0 112.6 L 616.0 113.8 L 624.0 114.8 L 632.0 115.7 L 640.0 116.4 L 648.0 117.0 L 656.0 117.5 L 664.0 117.8 L 672.0 118.0 L 680.0 118.0 L 688.0 117.9 L 696.0 117.6 L 704.0 117.3 L 712.0 116.7 L 720.0 116.1 L 728.0 115.2 L 736.0 114.3 L 744.0 113.2 L 752.0 112.0 L 760.0 110.6 L 768.0 109.1 L 776.0 107.4 L 784.0 105.6 L 792.0 103.7 L 800.0 101.6 L 808.0 99.4 L 816.0 97.1 L 824.0 94.6" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <polyline points="534.0,95.2 604.0,112.0 678.0,118.0 754.0,111.6 826.0,93.9" fill="none" stroke="#1e293b" stroke-width="2.1"/>
+
+  <!-- Light L -->
+  <circle cx="800.0" cy="204.0" r="9" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6"/>
+  <text x="813.0" y="208.0" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#1e293b">Light</text>
+
+  <!-- Ground receiver -->
+  <line x1="486" y1="224.0" x2="894" y2="224.0" stroke="#475569" stroke-width="1.8"/>
+
+  <!-- Source valid path (faint slate) -->
+  <line x1="548.7" y1="224.0" x2="684.0" y2="118.0" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="684.0" y1="118.0" x2="792.0" y2="200.0" stroke="#cbd5e1" stroke-width="1.4"/>
+  <circle cx="548.7" cy="224.0" r="3.8" fill="#94a3b8"/>
+  <text x="522.7" y="238.0" font-family="sans-serif" font-size="9.3" fill="#64748b">Source x&#8320;,a</text>
+  <circle cx="684.0" cy="118.0" r="3.8" fill="#64748b"/>
+  <text x="660.0" y="101.0" font-family="sans-serif" font-size="9.2" fill="#475569">x&#8321;,a</text>
+
+  <!-- Shift arrow on ground -->
+  <line x1="554.7" y1="224.0" x2="676.9" y2="224.0" stroke="#047857" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="609.3" y="218.0" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#047857">&#x0394;q</text>
+
+  <!-- Step 1: Blue IFT tangent predictor -->
+  <line x1="688.0" y1="120.0" x2="724.0" y2="126.4" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <circle cx="728.0" cy="127.4" r="3.1" fill="#1d4ed8"/>
+  <text x="596.0" y="143.4" font-family="sans-serif" font-size="9.3" font-weight="bold" fill="#1d4ed8">1. IFT tangent &#x0394;u</text>
+
+  <!-- Step 2: Amber masked ray snap up onto mesh -->
+  <line x1="728.0" y1="124.4" x2="728.0" y2="118.3" stroke="#b45309" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <text x="746.0" y="86.8" font-family="sans-serif" font-size="9.1" font-weight="bold" fill="#b45309">2. Masked ray snap</text>
+
+  <!-- Normal at converged x1b -->
+  <line x1="732.0" y1="114.8" x2="736.7" y2="154.5" stroke="#047857" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="734.7" y="164.5" font-family="sans-serif" font-size="9" font-style="italic" fill="#047857">n</text>
+
+  <!-- Green equal angle arcs at x1b -->
+  <path d="M 734.8 138.6 A 24.0 24.0 0 0 1 722.3 136.8" fill="none" stroke="#047857" stroke-width="1.9"/>
+  <path d="M 746.5 133.9 A 24.0 24.0 0 0 1 734.8 138.6" fill="none" stroke="#047857" stroke-width="1.9"/>
+
+  <!-- VALID shifted path in GREEN -->
+  <line x1="683.9" y1="224.0" x2="732.0" y2="114.8" stroke="#047857" stroke-width="2.2"/>
+  <line x1="732.0" y1="114.8" x2="792.0" y2="200.0" stroke="#047857" stroke-width="2.2"/>
+  <circle cx="683.9" cy="224.0" r="4.4" fill="#047857"/>
+  <text x="659.9" y="238.0" font-family="sans-serif" font-size="9.3" font-weight="bold" fill="#047857">Target x&#8320;,b</text>
+
+  <!-- Step 3: Green converged vertex -->
+  <circle cx="732.0" cy="114.8" r="5.0" fill="#047857" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="786.0" y="130.8" font-family="sans-serif" font-size="9.3" font-weight="bold" fill="#047857">3. Newton &#x2192; x&#8321;,b</text>
+  <text x="786.0" y="142.8" font-family="sans-serif" font-size="9.4" font-weight="bold" fill="#047857">&#952;&#7522; = &#952;&#7523; (valid!)</text>
+
+  <!-- Bottom green summary strip -->
+  <rect x="480" y="248" width="418" height="20" rx="4" fill="#d1fae5" stroke="#6ee7b7" stroke-width="0.9"/>
+  <text x="490" y="261.5" font-family="sans-serif" font-size="9.2" fill="#064e3b"><tspan font-weight="bold">&#10003; Fix:</tspan> Slides x&#8321; onto valid branch; reverse check T(b&#x2192;a) guards caustic folds</text>
+
+
+  <!-- ==================== ROW 2 CARDS (CURVED MOTION VECTORS) ==================== -->
+  <rect x="10" y="284" width="442" height="234" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="468" y="284" width="442" height="234" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+
+  <!-- === PANEL (c): OLD PRIMARY-SURFACE MOTION VECTOR === -->
+  <text x="24" y="303" font-family="sans-serif" font-size="11.2" font-weight="bold" fill="#0f172a">(c) Curved Reflections — Primary-Surface MV (Old)</text>
+
+  <!-- Curved reflector body -->
+  <path d="M 84.0 462.0 L 92.0 458.6 L 100.0 455.4 L 108.0 452.3 L 116.0 449.5 L 124.0 446.9 L 132.0 444.4 L 140.0 442.1 L 148.0 440.1 L 156.0 438.2 L 164.0 436.5 L 172.0 435.0 L 180.0 433.8 L 188.0 432.6 L 196.0 431.7 L 204.0 431.0 L 212.0 430.5 L 220.0 430.1 L 228.0 430.0 L 236.0 430.1 L 244.0 430.3 L 252.0 430.7 L 260.0 431.4 L 268.0 432.2 L 276.0 433.2 L 284.0 434.4 L 292.0 435.8 L 300.0 437.4 L 308.0 439.1 L 316.0 441.1 L 324.0 443.3 L 332.0 445.6 L 340.0 448.1 L 348.0 450.9 L 356.0 453.8 L 364.0 456.9 L 372.0 460.2 L 380.0 463.8 L 380.0 476.8 L 372.0 473.2 L 364.0 469.9 L 356.0 466.8 L 348.0 463.9 L 340.0 461.1 L 332.0 458.6 L 324.0 456.3 L 316.0 454.1 L 308.0 452.1 L 300.0 450.4 L 292.0 448.8 L 284.0 447.4 L 276.0 446.2 L 268.0 445.2 L 260.0 444.4 L 252.0 443.7 L 244.0 443.3 L 236.0 443.1 L 228.0 443.0 L 220.0 443.1 L 212.0 443.5 L 204.0 444.0 L 196.0 444.7 L 188.0 445.6 L 180.0 446.8 L 172.0 448.0 L 164.0 449.5 L 156.0 451.2 L 148.0 453.1 L 140.0 455.1 L 132.0 457.4 L 124.0 459.9 L 116.0 462.5 L 108.0 465.3 L 100.0 468.4 L 92.0 471.6 L 84.0 475.0 Z" fill="#cbd5e1" opacity="0.55"/>
+  <path d="M 84.0 462.0 L 92.0 458.6 L 100.0 455.4 L 108.0 452.3 L 116.0 449.5 L 124.0 446.9 L 132.0 444.4 L 140.0 442.1 L 148.0 440.1 L 156.0 438.2 L 164.0 436.5 L 172.0 435.0 L 180.0 433.8 L 188.0 432.6 L 196.0 431.7 L 204.0 431.0 L 212.0 430.5 L 220.0 430.1 L 228.0 430.0 L 236.0 430.1 L 244.0 430.3 L 252.0 430.7 L 260.0 431.4 L 268.0 432.2 L 276.0 433.2 L 284.0 434.4 L 292.0 435.8 L 300.0 437.4 L 308.0 439.1 L 316.0 441.1 L 324.0 443.3 L 332.0 445.6 L 340.0 448.1 L 348.0 450.9 L 356.0 453.8 L 364.0 456.9 L 372.0 460.2 L 380.0 463.8" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="308" y="476" font-family="sans-serif" font-size="9.1" fill="#475569">Curved reflector</text>
+
+  <!-- Reflected target object x2 -->
+  <circle cx="370.0" cy="322.0" r="6.5" fill="#fde047" stroke="#a16207" stroke-width="1.6"/>
+  <text x="328.0" y="311.0" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#1e293b">Reflected x&#8322;</text>
+
+  <!-- Current frame ray Cam(t) -> x1(t) -> x2 (slate gray) -->
+  <line x1="63.2" y1="342.0" x2="218.0" y2="430.2" stroke="#94a3b8" stroke-width="1.6"/>
+  <line x1="218.0" y1="430.2" x2="364.0" y2="325.0" stroke="#94a3b8" stroke-width="1.6"/>
+
+  <!-- Normal at x1(t) -->
+  <line x1="218.0" y1="430.2" x2="217.0" y2="402.2" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,2"/>
+
+  <!-- OLD primary MV: Cam(t-1) looks at PINNED x1(t) and bounces to WRONG direction! -->
+  <line x1="198.5" y1="342.0" x2="218.0" y2="430.2" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,3.5"/>
+  <line x1="218.0" y1="430.2" x2="231.4" y2="330.0" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,3.5" marker-end="url(#arr-red)"/>
+
+  <!-- Red X at wrong reflection landing -->
+  <text x="239.4" y="340.0" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#b91c1c">&#10007; Misses x&#8322;!</text>
+  <text x="239.4" y="352.0" font-family="sans-serif" font-size="8.7" fill="#991b1b">(wrong direction)</text>
+
+  <!-- Pinned surface point x1(t) -->
+  <circle cx="218.0" cy="430.2" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="188.0" y="455.2" font-family="sans-serif" font-size="9.3" font-weight="bold" fill="#b91c1c">x&#8321;(t) pinned!</text>
+
+  <!-- Cameras at top -->
+  <rect x="53.2" y="330.0" width="20" height="12" rx="2" fill="#475569"/>
+  <text x="47.2" y="326.0" font-family="sans-serif" font-size="9.2" font-weight="bold" fill="#334155">Cam(t)</text>
+
+  <rect x="188.5" y="330.0" width="20" height="12" rx="2" fill="#dc2626"/>
+  <text x="176.5" y="326.0" font-family="sans-serif" font-size="9.2" font-weight="bold" fill="#b91c1c">Cam(t&#x2212;1)</text>
+  <line x1="76.2" y1="336.0" x2="185.5" y2="336.0" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <text x="123.8" y="330.0" font-family="sans-serif" font-size="9" fill="#475569">&#x0394;x&#8320;</text>
+
+  <!-- Bottom red summary strip -->
+  <rect x="22" y="488" width="418" height="20" rx="4" fill="#fee2e2" stroke="#fca5a5" stroke-width="0.9"/>
+  <text x="32" y="501.5" font-family="sans-serif" font-size="9.2" fill="#7f1d1d"><tspan font-weight="bold">&#10007; Mistake:</tspan> Reprojecting fixed point x&#8321;(t) misses x&#8322; &#x2192; smears reflection</text>
+
+
+  <!-- === PANEL (d): OUR 2x2 IFT CURVED VIRTUAL-IMAGE MV === -->
+  <text x="482" y="303" font-family="sans-serif" font-size="11.2" font-weight="bold" fill="#0f172a">(d) Curved Reflections — 2&#x00D7;2 IFT Virtual MV (Ours)</text>
+
+  <!-- Curved reflector body -->
+  <path d="M 542.0 462.0 L 550.0 458.6 L 558.0 455.4 L 566.0 452.3 L 574.0 449.5 L 582.0 446.9 L 590.0 444.4 L 598.0 442.1 L 606.0 440.1 L 614.0 438.2 L 622.0 436.5 L 630.0 435.0 L 638.0 433.8 L 646.0 432.6 L 654.0 431.7 L 662.0 431.0 L 670.0 430.5 L 678.0 430.1 L 686.0 430.0 L 694.0 430.1 L 702.0 430.3 L 710.0 430.7 L 718.0 431.4 L 726.0 432.2 L 734.0 433.2 L 742.0 434.4 L 750.0 435.8 L 758.0 437.4 L 766.0 439.1 L 774.0 441.1 L 782.0 443.3 L 790.0 445.6 L 798.0 448.1 L 806.0 450.9 L 814.0 453.8 L 822.0 456.9 L 830.0 460.2 L 838.0 463.8 L 838.0 476.8 L 830.0 473.2 L 822.0 469.9 L 814.0 466.8 L 806.0 463.9 L 798.0 461.1 L 790.0 458.6 L 782.0 456.3 L 774.0 454.1 L 766.0 452.1 L 758.0 450.4 L 750.0 448.8 L 742.0 447.4 L 734.0 446.2 L 726.0 445.2 L 718.0 444.4 L 710.0 443.7 L 702.0 443.3 L 694.0 443.1 L 686.0 443.0 L 678.0 443.1 L 670.0 443.5 L 662.0 444.0 L 654.0 444.7 L 646.0 445.6 L 638.0 446.8 L 630.0 448.0 L 622.0 449.5 L 614.0 451.2 L 606.0 453.1 L 598.0 455.1 L 590.0 457.4 L 582.0 459.9 L 574.0 462.5 L 566.0 465.3 L 558.0 468.4 L 550.0 471.6 L 542.0 475.0 Z" fill="#cbd5e1" opacity="0.55"/>
+  <path d="M 542.0 462.0 L 550.0 458.6 L 558.0 455.4 L 566.0 452.3 L 574.0 449.5 L 582.0 446.9 L 590.0 444.4 L 598.0 442.1 L 606.0 440.1 L 614.0 438.2 L 622.0 436.5 L 630.0 435.0 L 638.0 433.8 L 646.0 432.6 L 654.0 431.7 L 662.0 431.0 L 670.0 430.5 L 678.0 430.1 L 686.0 430.0 L 694.0 430.1 L 702.0 430.3 L 710.0 430.7 L 718.0 431.4 L 726.0 432.2 L 734.0 433.2 L 742.0 434.4 L 750.0 435.8 L 758.0 437.4 L 766.0 439.1 L 774.0 441.1 L 782.0 443.3 L 790.0 445.6 L 798.0 448.1 L 806.0 450.9 L 814.0 453.8 L 822.0 456.9 L 830.0 460.2 L 838.0 463.8" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="766" y="476" font-family="sans-serif" font-size="9.1" fill="#475569">Curved reflector</text>
+
+  <!-- Reflected target object x2 -->
+  <circle cx="828.0" cy="322.0" r="6.5" fill="#fde047" stroke="#047857" stroke-width="2.0"/>
+  <text x="770.0" y="311.0" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#047857">&#10003; Hits x&#8322; accurately</text>
+
+  <!-- Current frame ray (faint slate) -->
+  <line x1="521.2" y1="342.0" x2="676.0" y2="430.2" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="676.0" y1="430.2" x2="822.0" y2="325.0" stroke="#cbd5e1" stroke-width="1.4"/>
+  <circle cx="676.0" cy="430.2" r="3.8" fill="#64748b"/>
+  <text x="640.0" y="455.2" font-family="sans-serif" font-size="9.1" fill="#475569">x&#8321;(t)</text>
+
+  <!-- Normal at x1'(t-1) -->
+  <line x1="720.0" y1="431.5" x2="722.7" y2="403.7" stroke="#047857" stroke-width="1.1" stroke-dasharray="3,2"/>
+
+  <!-- Blue 2x2 IFT slide arrow x1(t) -> x1'(t-1) -->
+  <line x1="681.0" y1="428.2" x2="714.0" y2="429.5" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <text x="676.0" y="458.5" font-family="sans-serif" font-size="9.3" font-weight="bold" fill="#1d4ed8">2&#x00D7;2 IFT &#x0394;u</text>
+  <text x="676.0" y="469.5" font-family="sans-serif" font-size="8.5" fill="#1e40af">(0 extra rays)</text>
+
+  <!-- VALID previous-frame ray Cam(t-1) -> x1'(t-1) -> x2 in GREEN -->
+  <line x1="656.5" y1="342.0" x2="720.0" y2="431.5" stroke="#047857" stroke-width="2.2"/>
+  <line x1="720.0" y1="431.5" x2="821.0" y2="327.0" stroke="#047857" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <circle cx="720.0" cy="431.5" r="5.0" fill="#047857" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="734.0" y="447.5" font-family="sans-serif" font-size="9.3" font-weight="bold" fill="#047857">x&#8321;'(t&#x2212;1)</text>
+
+  <!-- Cameras at top -->
+  <rect x="511.2" y="330.0" width="20" height="12" rx="2" fill="#94a3b8"/>
+  <text x="505.2" y="326.0" font-family="sans-serif" font-size="9.2" fill="#64748b">Cam(t)</text>
+
+  <rect x="646.5" y="330.0" width="20" height="12" rx="2" fill="#047857"/>
+  <text x="634.5" y="326.0" font-family="sans-serif" font-size="9.2" font-weight="bold" fill="#047857">Cam(t&#x2212;1)</text>
+  <line x1="534.2" y1="336.0" x2="643.5" y2="336.0" stroke="#047857" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <text x="581.8" y="330.0" font-family="sans-serif" font-size="9" fill="#047857">&#x0394;x&#8320;</text>
+
+  <!-- Bottom green summary strip -->
+  <rect x="480" y="488" width="418" height="20" rx="4" fill="#d1fae5" stroke="#6ee7b7" stroke-width="0.9"/>
+  <text x="490" y="501.5" font-family="sans-serif" font-size="9.2" fill="#064e3b"><tspan font-weight="bold">&#10003; Fix:</tspan> Single 2&#x00D7;2 IFT solve in rigid SE(3) frame tracks sliding reflection accurately</text>
+</svg>

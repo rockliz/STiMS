@@ -1,0 +1,2112 @@
+{
+  "git": "e3df909",
+  "gpu_start": {
+    "name": "NVIDIA GeForce RTX 4090",
+    "clock_mhz": 210.0,
+    "power_w": 31.08,
+    "temp_c": 44.53,
+    "util_pct": 2.0,
+    "contended_warning": false
+  },
+  "W": 1024,
+  "H": 1024,
+  "target_frame": 11,
+  "scenes": {
+    "glass_sphere": {
+      "roi_pixels": 81206,
+      "methods": {
+        "pt_4spp": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.4667833333333335,
+            "median": 1.46815,
+            "std": 0.004749491200820017,
+            "ci95": 0.004985096146364693
+          },
+          "stage_ms_last": {
+            "gbuf": 0.277,
+            "seed": 1.1899,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.8768195220889471,
+            "mae": 0.07640449395438924,
+            "rel_mse": 6.451991923796825,
+            "psnr_srgb": 18.98397638931153,
+            "mean_lum_est": 0.16122277323128525,
+            "mean_lum_ref": 0.12437429013881757,
+            "energy_ratio": 1.296270901738133
+          },
+          "roi": {
+            "rmse": 2.6718243737424183,
+            "mae": 0.4775097555407453,
+            "rel_mse": 24.508945466726576,
+            "psnr_srgb": 12.694341321552008,
+            "mean_lum_est": 0.34530532320423546,
+            "mean_lum_ref": 0.3131643833373469,
+            "energy_ratio": 1.1026328074871325
+          },
+          "efficiency_fom": 0.02779104932624141
+        },
+        "restir_pt": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.0588833333333334,
+            "median": 1.05955,
+            "std": 0.002943070958483097,
+            "ci95": 0.0030890659805999526
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2741,
+            "seed": 0.3871,
+            "temp": 0.3942,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 1.6830789659917236,
+            "mae": 0.08115866709091693,
+            "rel_mse": 15.642412606570796,
+            "psnr_srgb": 18.146804035505163,
+            "mean_lum_est": 0.1538819532753848,
+            "mean_lum_ref": 0.12437429013881757,
+            "energy_ratio": 1.2372488968872337
+          },
+          "roi": {
+            "rmse": 5.061438483244598,
+            "mae": 0.5368220230225489,
+            "rel_mse": 57.849079929271404,
+            "psnr_srgb": 11.854963429573203,
+            "mean_lum_est": 0.30839977123893564,
+            "mean_lum_ref": 0.3131643833373469,
+            "energy_ratio": 0.9847855875319041
+          },
+          "efficiency_fom": 0.01631481254433328
+        },
+        "lt_65k": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.45785000000000003,
+            "median": 0.45715,
+            "std": 0.00274572394825117,
+            "ci95": 0.002881929304563177
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2733,
+            "seed": 0.0451,
+            "temp": 0.0,
+            "spat": 0.001,
+            "shade": 0.1393
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 52081,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.10764853062848842,
+            "mae": 0.0066731041732778764,
+            "rel_mse": 0.016009183644948567,
+            "psnr_srgb": 29.163387973968987,
+            "mean_lum_est": 0.02313237910513201,
+            "mean_lum_ref": 0.023149470506694584,
+            "energy_ratio": 0.9992616936289047
+          },
+          "roi": {
+            "rmse": 0.3867124271411875,
+            "mae": 0.08507273886882259,
+            "rel_mse": 0.19804948731593694,
+            "psnr_srgb": 18.292344672654576,
+            "mean_lum_est": 0.2981279772737351,
+            "mean_lum_ref": 0.29835986153154576,
+            "energy_ratio": 0.9992228034407163
+          },
+          "efficiency_fom": 11.045046621893098
+        },
+        "lt_524k_eqtime": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.6501166666666667,
+            "median": 0.6529,
+            "std": 0.015020308474417786,
+            "ci95": 0.015765411225543726
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2744,
+            "seed": 0.2314,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.1393
+          },
+          "diag": {
+            "photons_shot": 524288,
+            "photons_hit": 416886,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.038927107451122496,
+            "mae": 0.0026827919799618355,
+            "rel_mse": 0.001999430192460024,
+            "psnr_srgb": 34.489076754570405,
+            "mean_lum_est": 0.02313848267515402,
+            "mean_lum_ref": 0.023149470506694584,
+            "energy_ratio": 0.9995253527920915
+          },
+          "roi": {
+            "rmse": 0.13984217967546286,
+            "mae": 0.033602413378604895,
+            "rel_mse": 0.0247383319111004,
+            "psnr_srgb": 23.63722945169815,
+            "mean_lum_est": 0.2982269906370856,
+            "mean_lum_ref": 0.29835986153154576,
+            "energy_ratio": 0.9995546623001562
+          },
+          "efficiency_fom": 61.91315268128629
+        },
+        "sppm_r025": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 12.300733333333334,
+            "median": 12.202549999999999,
+            "std": 0.6107010223232531,
+            "ci95": 0.640995673902712
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2755,
+            "seed": 0.0645,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 11.8774
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 229417,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.04732788076719598,
+            "mae": 0.0027732339267367424,
+            "rel_mse": 0.006400530262172444,
+            "psnr_srgb": 37.459782941787076,
+            "mean_lum_est": 0.021724628055503348,
+            "mean_lum_ref": 0.023149470506694584,
+            "energy_ratio": 0.9384503221886139
+          },
+          "roi": {
+            "rmse": 0.1700674699902307,
+            "mae": 0.03535517663180658,
+            "rel_mse": 0.08262442928405447,
+            "psnr_srgb": 26.35416084546947,
+            "mean_lum_est": 0.2799614250436003,
+            "mean_lum_ref": 0.29835986153154576,
+            "energy_ratio": 0.9383347465255469
+          },
+          "efficiency_fom": 0.9918384297938734
+        },
+        "sppm_r045": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 12.419016666666666,
+            "median": 12.4186,
+            "std": 0.29492362683696066,
+            "ci95": 0.30955371290360373
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2736,
+            "seed": 0.0645,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 11.9716
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 229417,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.23639150368550146,
+            "mae": 0.014371593088225283,
+            "rel_mse": 0.017289074652643937,
+            "psnr_srgb": 33.93847281599454,
+            "mean_lum_est": 0.010321562591090183,
+            "mean_lum_ref": 0.023149470506694584,
+            "energy_ratio": 0.4458660334414688
+          },
+          "roi": {
+            "rmse": 0.8494497719552075,
+            "mae": 0.1851474531494933,
+            "rel_mse": 0.22322720395779833,
+            "psnr_srgb": 22.829996195548947,
+            "mean_lum_est": 0.13271109499606867,
+            "mean_lum_ref": 0.29835986153154576,
+            "energy_ratio": 0.4448021068076446
+          },
+          "efficiency_fom": 0.3607283220886177
+        },
+        "sms_unbiased": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 6.465783333333332,
+            "median": 6.017849999999999,
+            "std": 1.2480800894440494,
+            "ci95": 1.3099927931581
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2771,
+            "seed": 7.9626,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 2.4826376621690076,
+            "mae": 0.035233954121096485,
+            "rel_mse": 3.20202250164491,
+            "psnr_srgb": 24.322540062090766,
+            "mean_lum_est": 0.021857234876180395,
+            "mean_lum_ref": 0.023149470506694584,
+            "energy_ratio": 0.9441786096083499
+          },
+          "roi": {
+            "rmse": 8.921116969266315,
+            "mae": 0.45425866171493884,
+            "rel_mse": 41.34614327895853,
+            "psnr_srgb": 13.214152576638567,
+            "mean_lum_est": 0.28166507027107435,
+            "mean_lum_ref": 0.29835986153154576,
+            "energy_ratio": 0.9440447814435446
+          },
+          "efficiency_fom": 0.004019052102173911
+        },
+        "ssp_sms_restir": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 7.486083333333334,
+            "median": 7.38375,
+            "std": 0.35588051599752807,
+            "ci95": 0.37353445113431333
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2762,
+            "seed": 5.2961,
+            "temp": 2.5426,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.7519125999738339,
+            "mae": 0.02127197930026464,
+            "rel_mse": 0.40576766808716896,
+            "psnr_srgb": 29.379399994356522,
+            "mean_lum_est": 0.01612178575834723,
+            "mean_lum_ref": 0.023149470506694584,
+            "energy_ratio": 0.696421361071087
+          },
+          "roi": {
+            "rmse": 2.701924741856349,
+            "mae": 0.27415839504555617,
+            "rel_mse": 5.2394540152413605,
+            "psnr_srgb": 18.270746832429513,
+            "mean_lum_est": 0.2076067970146514,
+            "mean_lum_ref": 0.29835986153154576,
+            "energy_ratio": 0.6958268312264283
+          },
+          "efficiency_fom": 0.025848597444162454
+        },
+        "restir_bdpt": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.4299333333333333,
+            "median": 1.41295,
+            "std": 0.035061070529387194,
+            "ci95": 0.036800322433125456
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2567,
+            "seed": 0.0389,
+            "temp": 0.382,
+            "spat": 0.5028,
+            "shade": 0.2202
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 51965,
+            "temp_att": 26898,
+            "temp_conv": 0,
+            "temp_inv_ok": 14425,
+            "spat_att": 44634,
+            "spat_conv": 0,
+            "spat_inv_ok": 13255,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.10860678505302644,
+            "mae": 0.006634631726290149,
+            "rel_mse": 0.011866393000999143,
+            "psnr_srgb": 29.84009269926959,
+            "mean_lum_est": 0.02304505982930459,
+            "mean_lum_ref": 0.023149470506694584,
+            "energy_ratio": 0.995489716390714
+          },
+          "roi": {
+            "rmse": 0.3902293547928122,
+            "mae": 0.08477659231010816,
+            "rel_mse": 0.15021617667501455,
+            "psnr_srgb": 18.86594883788395,
+            "mean_lum_est": 0.29717233594579606,
+            "mean_lum_ref": 0.29835986153154576,
+            "energy_ratio": 0.9960198212331449
+          },
+          "efficiency_fom": 4.711470781797459
+        },
+        "stims_1corr": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 3.5374,
+            "median": 3.54705,
+            "std": 0.11833770320569859,
+            "ci95": 0.12420800529507754
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2744,
+            "seed": 0.041,
+            "temp": 0.7782,
+            "spat": 2.3194,
+            "shade": 0.2294
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 51965,
+            "temp_att": 357304,
+            "temp_conv": 354324,
+            "temp_inv_ok": 353851,
+            "spat_att": 710702,
+            "spat_conv": 704555,
+            "spat_inv_ok": 703738,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.24717331997450126,
+            "mae": 0.011940180509616287,
+            "rel_mse": 0.0037007566087526498,
+            "psnr_srgb": 34.72494669136436,
+            "mean_lum_est": 0.022811115476078454,
+            "mean_lum_ref": 0.023149470506694584,
+            "energy_ratio": 0.9853838976352275
+          },
+          "roi": {
+            "rmse": 0.8881929821649396,
+            "mae": 0.15368576435160403,
+            "rel_mse": 0.04773139465374249,
+            "psnr_srgb": 23.624290131628946,
+            "mean_lum_est": 0.29398421464941704,
+            "mean_lum_ref": 0.29835986153154576,
+            "energy_ratio": 0.985334331301578
+          },
+          "efficiency_fom": 5.906477657089542
+        },
+        "stims_2corr": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 5.961816666666667,
+            "median": 5.872199999999999,
+            "std": 0.2169862522526868,
+            "ci95": 0.22775014926487858
+          },
+          "stage_ms_last": {
+            "gbuf": 0.273,
+            "seed": 0.043,
+            "temp": 0.9185,
+            "spat": 4.6479,
+            "shade": 0.2284
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 51965,
+            "temp_att": 354807,
+            "temp_conv": 353386,
+            "temp_inv_ok": 353142,
+            "spat_att": 705927,
+            "spat_conv": 702802,
+            "spat_inv_ok": 702449,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.24040264323456118,
+            "mae": 0.011834432200549519,
+            "rel_mse": 0.00532168611058332,
+            "psnr_srgb": 35.64800865343412,
+            "mean_lum_est": 0.022442876856905422,
+            "mean_lum_ref": 0.023149470506694584,
+            "energy_ratio": 0.9694768979884519
+          },
+          "roi": {
+            "rmse": 0.863863193355035,
+            "mae": 0.15231579478738128,
+            "rel_mse": 0.06865970857293277,
+            "psnr_srgb": 24.55001420574018,
+            "mean_lum_est": 0.2892225331944553,
+            "mean_lum_ref": 0.29835986153154576,
+            "energy_ratio": 0.969374807019327
+          },
+          "efficiency_fom": 2.4802599786403055
+        }
+      }
+    },
+    "curved_ring": {
+      "roi_pixels": 46973,
+      "methods": {
+        "pt_4spp": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.5859500000000002,
+            "median": 1.58655,
+            "std": 0.004580283833999806,
+            "ci95": 0.004807495018874171
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2722,
+            "seed": 1.3066,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.7938698385216976,
+            "mae": 0.0456741390364358,
+            "rel_mse": 6.6439174138570465,
+            "psnr_srgb": 21.72043865661442,
+            "mean_lum_est": 0.1680528596690318,
+            "mean_lum_ref": 0.14764306733164634,
+            "energy_ratio": 1.138237390391921
+          },
+          "roi": {
+            "rmse": 2.7180200308243863,
+            "mae": 0.4676629066704572,
+            "rel_mse": 30.424914831963772,
+            "psnr_srgb": 12.442555301759302,
+            "mean_lum_est": 0.4302234055263231,
+            "mean_lum_ref": 0.431084590171549,
+            "energy_ratio": 0.9980022838559754
+          },
+          "efficiency_fom": 0.0207165229482303
+        },
+        "restir_pt": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.0191999999999999,
+            "median": 1.0182,
+            "std": 0.002711457172813175,
+            "ci95": 0.002845962679305549
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2737,
+            "seed": 0.3697,
+            "temp": 0.3748,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 1.5876622660079422,
+            "mae": 0.049618458817608534,
+            "rel_mse": 23.384070246073907,
+            "psnr_srgb": 21.127429085975376,
+            "mean_lum_est": 0.16973917040757988,
+            "mean_lum_ref": 0.14764306733164634,
+            "energy_ratio": 1.1496589272715374
+          },
+          "roi": {
+            "rmse": 5.829237931579238,
+            "mae": 0.5165338749950128,
+            "rel_mse": 114.33242708475481,
+            "psnr_srgb": 12.392701246219552,
+            "mean_lum_est": 0.47838643943812353,
+            "mean_lum_ref": 0.431084590171549,
+            "energy_ratio": 1.1097275345605624
+          },
+          "efficiency_fom": 0.008590085457231462
+        },
+        "lt_65k": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.42694999999999994,
+            "median": 0.42679999999999996,
+            "std": 0.001452928078054797,
+            "ci95": 0.0015250025437683727
+          },
+          "stage_ms_last": {
+            "gbuf": 0.273,
+            "seed": 0.0133,
+            "temp": 0.001,
+            "spat": 0.0,
+            "shade": 0.1393
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 9607,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.1513602998354638,
+            "mae": 0.020062468888389955,
+            "rel_mse": 0.40571977999978653,
+            "psnr_srgb": 18.27366662461766,
+            "mean_lum_est": 0.014067453251480646,
+            "mean_lum_ref": 0.014179877135325198,
+            "energy_ratio": 0.9920715897061986
+          },
+          "roi": {
+            "rmse": 0.6759845306338907,
+            "mae": 0.38471040653978344,
+            "rel_mse": 5.64985153020892,
+            "psnr_srgb": 5.512606740680516,
+            "mean_lum_est": 0.27748505804700796,
+            "mean_lum_ref": 0.2784828140930976,
+            "energy_ratio": 0.9964171719201456
+          },
+          "efficiency_fom": 0.4147043146899637
+        },
+        "lt_524k_eqtime": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.4769333333333334,
+            "median": 0.47615,
+            "std": 0.004117604481572598,
+            "ci95": 0.004321863830339879
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2744,
+            "seed": 0.0625,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.1444
+          },
+          "diag": {
+            "photons_shot": 524288,
+            "photons_hit": 77697,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.05355046435693789,
+            "mae": 0.009300193158120177,
+            "rel_mse": 0.04979489733720054,
+            "psnr_srgb": 22.09138805263905,
+            "mean_lum_est": 0.014182763902372976,
+            "mean_lum_ref": 0.014179877135325198,
+            "energy_ratio": 1.0002035819506918
+          },
+          "roi": {
+            "rmse": 0.2387363327987096,
+            "mae": 0.16295218225599198,
+            "rel_mse": 0.68222899181954,
+            "psnr_srgb": 10.173595395504035,
+            "mean_lum_est": 0.27871494443755035,
+            "mean_lum_ref": 0.2784828140930976,
+            "energy_ratio": 1.0008335535720891
+          },
+          "efficiency_fom": 3.0784070163487267
+        },
+        "sppm_r025": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.5201333333333331,
+            "median": 1.5215999999999998,
+            "std": 0.01904884948406771,
+            "ci95": 0.019993793469774566
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2737,
+            "seed": 0.0307,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 1.2257
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 54162,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.02176575547740811,
+            "mae": 0.002995955384903895,
+            "rel_mse": 0.01223585707907332,
+            "psnr_srgb": 30.085136207423577,
+            "mean_lum_est": 0.014134001068793853,
+            "mean_lum_ref": 0.014179877135325198,
+            "energy_ratio": 0.9967647063445242
+          },
+          "roi": {
+            "rmse": 0.0898608495219622,
+            "mae": 0.04652707781918532,
+            "rel_mse": 0.04297144395941306,
+            "psnr_srgb": 24.609727629073866,
+            "mean_lum_est": 0.2623167211770332,
+            "mean_lum_ref": 0.2784828140930976,
+            "energy_ratio": 0.9419494055002617
+          },
+          "efficiency_fom": 15.293946018893962
+        },
+        "sppm_r045": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 2.622716666666667,
+            "median": 2.64015,
+            "std": 0.03863803393893984,
+            "ci95": 0.040554725958616714
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2739,
+            "seed": 0.0297,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 2.3501
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 54162,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.031975089541114235,
+            "mae": 0.004577775978431883,
+            "rel_mse": 0.025382045635051465,
+            "psnr_srgb": 27.049298820364868,
+            "mean_lum_est": 0.014114034460676474,
+            "mean_lum_ref": 0.014179877135325198,
+            "energy_ratio": 0.9953566117660713
+          },
+          "roi": {
+            "rmse": 0.13262782605490994,
+            "mae": 0.06557366948963968,
+            "rel_mse": 0.075932032001551,
+            "psnr_srgb": 21.83707631773791,
+            "mean_lum_est": 0.2429535746101049,
+            "mean_lum_ref": 0.2784828140930976,
+            "energy_ratio": 0.8724185562448561
+          },
+          "efficiency_fom": 4.988228919836468
+        },
+        "sms_unbiased": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.9557333333333333,
+            "median": 0.95045,
+            "std": 0.028885405772927388,
+            "ci95": 0.030318305459738355
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2744,
+            "seed": 0.6574,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 9.390487727804468,
+            "mae": 0.03142144741983022,
+            "rel_mse": 124.45938221392197,
+            "psnr_srgb": 17.94104325376091,
+            "mean_lum_est": 0.02360302858649624,
+            "mean_lum_ref": 0.014179877135325198,
+            "energy_ratio": 1.6645439421823969
+          },
+          "roi": {
+            "rmse": 44.366727943186625,
+            "mae": 0.6420250823059076,
+            "rel_mse": 2775.028210611332,
+            "psnr_srgb": 5.111687070537311,
+            "mean_lum_est": 0.4913960546623817,
+            "mean_lum_ref": 0.2784828140930976,
+            "energy_ratio": 1.7645471454411064
+          },
+          "efficiency_fom": 0.0003791432447569049
+        },
+        "ssp_sms_restir": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.20245,
+            "median": 1.19955,
+            "std": 0.010697429597805308,
+            "ci95": 0.011228090085695839
+          },
+          "stage_ms_last": {
+            "gbuf": 0.274,
+            "seed": 0.4639,
+            "temp": 0.4598,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.35636775626411654,
+            "mae": 0.01211043257123279,
+            "rel_mse": 0.626783858094476,
+            "psnr_srgb": 21.454067133977656,
+            "mean_lum_est": 0.011477298475010977,
+            "mean_lum_ref": 0.014179877135325198,
+            "energy_ratio": 0.8094074698587126
+          },
+          "roi": {
+            "rmse": 1.682481586758564,
+            "mae": 0.2375949728839395,
+            "rel_mse": 13.747996256156286,
+            "psnr_srgb": 8.866173072356382,
+            "mean_lum_est": 0.23206114234910719,
+            "mean_lum_ref": 0.2784828140930976,
+            "energy_ratio": 0.8333050752335779
+          },
+          "efficiency_fom": 0.060637632934435276
+        },
+        "restir_bdpt": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.4421666666666668,
+            "median": 1.44245,
+            "std": 0.0016907591983090404,
+            "ci95": 0.0017746315989522897
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2714,
+            "seed": 0.0164,
+            "temp": 0.4035,
+            "spat": 0.5386,
+            "shade": 0.2099
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 9596,
+            "temp_att": 23766,
+            "temp_conv": 0,
+            "temp_inv_ok": 8163,
+            "spat_att": 30483,
+            "spat_conv": 0,
+            "spat_inv_ok": 12733,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.12692964331103396,
+            "mae": 0.016256755534694495,
+            "rel_mse": 0.19967334586184352,
+            "psnr_srgb": 19.102412924402493,
+            "mean_lum_est": 0.011458845137066615,
+            "mean_lum_ref": 0.014179877135325198,
+            "energy_ratio": 0.8081060948349198
+          },
+          "roi": {
+            "rmse": 0.5817500049855497,
+            "mae": 0.31334128027049124,
+            "rel_mse": 3.293329483593995,
+            "psnr_srgb": 6.409478179375689,
+            "mean_lum_est": 0.22848446654063123,
+            "mean_lum_ref": 0.2784828140930976,
+            "energy_ratio": 0.8204616406391535
+          },
+          "efficiency_fom": 0.21050579197951938
+        },
+        "stims_1corr": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.7008666666666665,
+            "median": 1.7019,
+            "std": 0.005393576426330312,
+            "ci95": 0.005661132092081878
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2734,
+            "seed": 0.0164,
+            "temp": 0.3492,
+            "spat": 0.8438,
+            "shade": 0.2191
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 9596,
+            "temp_att": 78739,
+            "temp_conv": 75486,
+            "temp_inv_ok": 75191,
+            "spat_att": 150763,
+            "spat_conv": 141998,
+            "spat_inv_ok": 140877,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.07064595388951972,
+            "mae": 0.005803377533503181,
+            "rel_mse": 0.025796944696081747,
+            "psnr_srgb": 28.037371642869786,
+            "mean_lum_est": 0.014265057008786374,
+            "mean_lum_ref": 0.014179877135325198,
+            "energy_ratio": 1.0060070953117763
+          },
+          "roi": {
+            "rmse": 0.33051097784990263,
+            "mae": 0.11761445593801798,
+            "rel_mse": 0.4353637214549705,
+            "psnr_srgb": 15.196477769017926,
+            "mean_lum_est": 0.2807499997699404,
+            "mean_lum_ref": 0.2784828140930976,
+            "energy_ratio": 1.0081412049940177
+          },
+          "efficiency_fom": 1.3496268974193872
+        },
+        "stims_2corr": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.73395,
+            "median": 1.73635,
+            "std": 0.007764212774003517,
+            "ci95": 0.008149367067478269
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2719,
+            "seed": 0.0164,
+            "temp": 0.3523,
+            "spat": 0.8714,
+            "shade": 0.2161
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 9596,
+            "temp_att": 79231,
+            "temp_conv": 76242,
+            "temp_inv_ok": 76101,
+            "spat_att": 151891,
+            "spat_conv": 144533,
+            "spat_inv_ok": 144017,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.06475748287592073,
+            "mae": 0.005108381745030833,
+            "rel_mse": 0.022150868534972296,
+            "psnr_srgb": 29.140223113474203,
+            "mean_lum_est": 0.014256069606546243,
+            "mean_lum_ref": 0.014179877135325198,
+            "energy_ratio": 1.00537328148149
+          },
+          "roi": {
+            "rmse": 0.30257792288773044,
+            "mae": 0.10234438483649697,
+            "rel_mse": 0.3619142885931559,
+            "psnr_srgb": 16.474420646819816,
+            "mean_lum_est": 0.2805494359946348,
+            "mean_lum_ref": 0.2784828140930976,
+            "energy_ratio": 1.0074210033687978
+          },
+          "efficiency_fom": 1.5913180867853596
+        }
+      }
+    },
+    "oil_lamp": {
+      "roi_pixels": 152638,
+      "methods": {
+        "pt_4spp": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.4308333333333334,
+            "median": 1.44505,
+            "std": 0.03650066666057848,
+            "ci95": 0.038311331680744264
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2589,
+            "seed": 1.0967,
+            "temp": 0.001,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 1.4951508424226811,
+            "mae": 0.06655362297897556,
+            "rel_mse": 102.44722931546778,
+            "psnr_srgb": 17.018902015581563,
+            "mean_lum_est": 0.19197730715510927,
+            "mean_lum_ref": 0.15179355228722255,
+            "energy_ratio": 1.2647263619725517
+          },
+          "roi": {
+            "rmse": 0.7677245583940252,
+            "mae": 0.047417315272918384,
+            "rel_mse": 18.691190616057064,
+            "psnr_srgb": 17.245951746942417,
+            "mean_lum_est": 0.3681548450635636,
+            "mean_lum_ref": 0.32991636237287664,
+            "energy_ratio": 1.1159035654238612
+          },
+          "efficiency_fom": 0.03702372906367825
+        },
+        "restir_pt": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.9789500000000001,
+            "median": 0.98515,
+            "std": 0.01737719770273679,
+            "ci95": 0.018239217137105992
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2568,
+            "seed": 0.3328,
+            "temp": 0.3543,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 2.8133218987160062,
+            "mae": 0.07318261905978028,
+            "rel_mse": 330.19244187704084,
+            "psnr_srgb": 16.568908933372548,
+            "mean_lum_est": 0.18600610775759413,
+            "mean_lum_ref": 0.15179355228722255,
+            "energy_ratio": 1.2253887266939696
+          },
+          "roi": {
+            "rmse": 1.3578996319093528,
+            "mae": 0.04535354208369951,
+            "rel_mse": 32.42789811313426,
+            "psnr_srgb": 17.998245347544714,
+            "mean_lum_est": 0.3596798465883812,
+            "mean_lum_ref": 0.32991636237287664,
+            "energy_ratio": 1.0902152412248818
+          },
+          "efficiency_fom": 0.03130248661448726
+        },
+        "lt_65k": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.427,
+            "median": 0.427,
+            "std": 0.0008944271909999167,
+            "ci95": 0.0009387964635638557
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2734,
+            "seed": 0.0143,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.1403
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 1241,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.07422592553395985,
+            "mae": 0.00364988049756197,
+            "rel_mse": 0.4043171071396974,
+            "psnr_srgb": 27.77643756938863,
+            "mean_lum_est": 0.0021443279985820566,
+            "mean_lum_ref": 0.0021694046250365115,
+            "energy_ratio": 0.9884407794815904
+          },
+          "roi": {
+            "rmse": 0.17982759079502195,
+            "mae": 0.019436486704928185,
+            "rel_mse": 2.2296610238743937,
+            "psnr_srgb": 20.257789267914433,
+            "mean_lum_est": 0.011568799229562075,
+            "mean_lum_ref": 0.011662723935934462,
+            "energy_ratio": 0.9919465892455028
+          },
+          "efficiency_fom": 1.0503481693543701
+        },
+        "lt_524k_eqtime": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.4774333333333333,
+            "median": 0.47650000000000003,
+            "std": 0.0033672936709866425,
+            "ci95": 0.003534332835486782
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2744,
+            "seed": 0.0635,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.1413
+          },
+          "diag": {
+            "photons_shot": 524288,
+            "photons_hit": 10012,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.026105885461293384,
+            "mae": 0.0032352234535598587,
+            "rel_mse": 0.052664720818738374,
+            "psnr_srgb": 25.917991117829917,
+            "mean_lum_est": 0.002176901524091374,
+            "mean_lum_ref": 0.0021694046250365115,
+            "energy_ratio": 1.0034557403300164
+          },
+          "roi": {
+            "rmse": 0.06251191258760284,
+            "mae": 0.01656742826575897,
+            "rel_mse": 0.2858799366420602,
+            "psnr_srgb": 18.799191280867188,
+            "mean_lum_est": 0.011684570241911971,
+            "mean_lum_ref": 0.011662723935934462,
+            "energy_ratio": 1.001873173548265
+          },
+          "efficiency_fom": 7.340969468946285
+        },
+        "sppm_r025": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.54405,
+            "median": 0.5426500000000001,
+            "std": 0.01130535271453308,
+            "ci95": 0.011866170052232547
+          },
+          "stage_ms_last": {
+            "gbuf": 0.275,
+            "seed": 0.0307,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.2386
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 50860,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.01230873767485691,
+            "mae": 0.00125149696018811,
+            "rel_mse": 0.003507403282525551,
+            "psnr_srgb": 33.08512467119282,
+            "mean_lum_est": 0.0021798613809733158,
+            "mean_lum_ref": 0.0021694046250365115,
+            "energy_ratio": 1.0048201040120066
+          },
+          "roi": {
+            "rmse": 0.029670933428969107,
+            "mae": 0.004645253796296931,
+            "rel_mse": 0.008077086862218757,
+            "psnr_srgb": 28.44433274199575,
+            "mean_lum_est": 0.009936435744952994,
+            "mean_lum_ref": 0.011662723935934462,
+            "energy_ratio": 0.8519824184757957
+          },
+          "efficiency_fom": 228.15260891677966
+        },
+        "sppm_r045": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.6621499999999999,
+            "median": 0.6597,
+            "std": 0.010584658709660896,
+            "ci95": 0.011109725044864986
+          },
+          "stage_ms_last": {
+            "gbuf": 0.273,
+            "seed": 0.0307,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.3471
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 50860,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.013406528585324533,
+            "mae": 0.0012497049211823005,
+            "rel_mse": 0.002798329047764798,
+            "psnr_srgb": 32.605945667839975,
+            "mean_lum_est": 0.002177459422656929,
+            "mean_lum_ref": 0.0021694046250365115,
+            "energy_ratio": 1.0037129070010542
+          },
+          "roi": {
+            "rmse": 0.03338950210952506,
+            "mae": 0.004583503747505962,
+            "rel_mse": 0.007257949223728683,
+            "psnr_srgb": 27.626583374488256,
+            "mean_lum_est": 0.0093166743946138,
+            "mean_lum_ref": 0.011662723935934462,
+            "energy_ratio": 0.7988420583211989
+          },
+          "efficiency_fom": 208.85245774661448
+        },
+        "sms_unbiased": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 2.57725,
+            "median": 2.5594,
+            "std": 0.0570066925895548,
+            "ci95": 0.05983458680713441
+          },
+          "stage_ms_last": {
+            "gbuf": 0.273,
+            "seed": 2.3685,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.02469118531898117,
+            "mae": 0.003096462280224295,
+            "rel_mse": 0.03648297801060172,
+            "psnr_srgb": 26.35895690808647,
+            "mean_lum_est": 0.0015784846703725355,
+            "mean_lum_ref": 0.0021694046250365115,
+            "energy_ratio": 0.7276119227163395
+          },
+          "roi": {
+            "rmse": 0.06216378615237729,
+            "mae": 0.01553020022064152,
+            "rel_mse": 0.21871509443367826,
+            "psnr_srgb": 18.94799074074633,
+            "mean_lum_est": 0.007168812332442438,
+            "mean_lum_ref": 0.011662723935934462,
+            "energy_ratio": 0.6146773576929433
+          },
+          "efficiency_fom": 1.7864179662988728
+        },
+        "ssp_sms_restir": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 2.6270000000000002,
+            "median": 2.6218500000000002,
+            "std": 0.014816882263148248,
+            "ci95": 0.015551893781465874
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2725,
+            "seed": 1.5329,
+            "temp": 0.8223,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.099789189784912,
+            "mae": 0.0019227151999343794,
+            "rel_mse": 0.965644009418498,
+            "psnr_srgb": 30.24955053021358,
+            "mean_lum_est": 0.00170390913656507,
+            "mean_lum_ref": 0.0021694046250365115,
+            "energy_ratio": 0.7854270784254426
+          },
+          "roi": {
+            "rmse": 0.2604445205180115,
+            "mae": 0.009754132088596285,
+            "rel_mse": 6.576279400089331,
+            "psnr_srgb": 22.253662200276064,
+            "mean_lum_est": 0.007897397391468377,
+            "mean_lum_ref": 0.011662723935934462,
+            "energy_ratio": 0.6771486176685882
+          },
+          "efficiency_fom": 0.05799785103942633
+        },
+        "restir_bdpt": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.4223333333333334,
+            "median": 1.3782999999999999,
+            "std": 0.11096890855850872,
+            "ci95": 0.11647367160629912
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2712,
+            "seed": 0.0143,
+            "temp": 0.3871,
+            "spat": 0.4966,
+            "shade": 0.2068
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 1190,
+            "temp_att": 10105,
+            "temp_conv": 0,
+            "temp_inv_ok": 4120,
+            "spat_att": 10461,
+            "spat_conv": 0,
+            "spat_inv_ok": 5794,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.056148161837860186,
+            "mae": 0.002974185918577872,
+            "rel_mse": 0.21550540761678738,
+            "psnr_srgb": 28.52881873124259,
+            "mean_lum_est": 0.0014303808282281043,
+            "mean_lum_ref": 0.0021694046250365115,
+            "energy_ratio": 0.6593425734049179
+          },
+          "roi": {
+            "rmse": 0.14300692239998347,
+            "mae": 0.016993858241618826,
+            "rel_mse": 1.3656106214072128,
+            "psnr_srgb": 20.459987292062415,
+            "mean_lum_est": 0.009065816928375652,
+            "mean_lum_ref": 0.011662723935934462,
+            "energy_ratio": 0.7773327207413886
+          },
+          "efficiency_fom": 0.5312872061882479
+        },
+        "stims_1corr": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 2.380733333333333,
+            "median": 2.37865,
+            "std": 0.012835679439229796,
+            "ci95": 0.01347241070736785
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2744,
+            "seed": 0.0143,
+            "temp": 0.4301,
+            "spat": 1.4316,
+            "shade": 0.2171
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 1190,
+            "temp_att": 568791,
+            "temp_conv": 565645,
+            "temp_inv_ok": 564675,
+            "spat_att": 1114776,
+            "spat_conv": 1110488,
+            "spat_inv_ok": 1109572,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.03185658876821549,
+            "mae": 0.001425781029741664,
+            "rel_mse": 0.01288815177467415,
+            "psnr_srgb": 32.37718325550588,
+            "mean_lum_est": 0.0020965571138405383,
+            "mean_lum_ref": 0.0021694046250365115,
+            "energy_ratio": 0.9664205052597106
+          },
+          "roi": {
+            "rmse": 0.08306090580873199,
+            "mae": 0.007201467157241688,
+            "rel_mse": 0.081335007264005,
+            "psnr_srgb": 24.523744909613754,
+            "mean_lum_est": 0.01097627082820489,
+            "mean_lum_ref": 0.011662723935934462,
+            "energy_ratio": 0.941141270984344
+          },
+          "efficiency_fom": 5.168826404022178
+        },
+        "stims_2corr": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 2.4620333333333333,
+            "median": 2.4622,
+            "std": 0.017822083679151213,
+            "ci95": 0.018706172285104232
+          },
+          "stage_ms_last": {
+            "gbuf": 0.273,
+            "seed": 0.0143,
+            "temp": 0.4198,
+            "spat": 1.5176,
+            "shade": 0.2284
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 1190,
+            "temp_att": 568946,
+            "temp_conv": 565946,
+            "temp_inv_ok": 565552,
+            "spat_att": 1116487,
+            "spat_conv": 1112313,
+            "spat_inv_ok": 1111952,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.03168488114907394,
+            "mae": 0.0014081420296254757,
+            "rel_mse": 0.011729385390402766,
+            "psnr_srgb": 32.5160196856153,
+            "mean_lum_est": 0.002134070418077979,
+            "mean_lum_ref": 0.0021694046250365115,
+            "energy_ratio": 0.9837124865731594
+          },
+          "roi": {
+            "rmse": 0.08281425368000442,
+            "mae": 0.00714151582273133,
+            "rel_mse": 0.07677379426470599,
+            "psnr_srgb": 24.59597083630093,
+            "mean_lum_est": 0.011216286624698908,
+            "mean_lum_ref": 0.011662723935934462,
+            "energy_ratio": 0.9617210084292557
+          },
+          "efficiency_fom": 5.290097402849949
+        }
+      }
+    },
+    "water_pool": {
+      "roi_pixels": 323294,
+      "methods": {
+        "pt_4spp": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.5583166666666666,
+            "median": 1.5574,
+            "std": 0.0043581723998331046,
+            "ci95": 0.004574365446102926
+          },
+          "stage_ms_last": {
+            "gbuf": 0.274,
+            "seed": 1.2831,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 1.4020244709770493,
+            "mae": 0.10320006291550726,
+            "rel_mse": 88.70372488816834,
+            "psnr_srgb": 12.867686779302172,
+            "mean_lum_est": 0.09821821109686343,
+            "mean_lum_ref": 0.08623831295816414,
+            "energy_ratio": 1.1389161931369294
+          },
+          "roi": {
+            "rmse": 2.01920993135495,
+            "mae": 0.20181562995734764,
+            "rel_mse": 106.6926812779803,
+            "psnr_srgb": 9.313300191037499,
+            "mean_lum_est": 0.12282715450629614,
+            "mean_lum_ref": 0.15869452506825527,
+            "energy_ratio": 0.7739848268455864
+          },
+          "efficiency_fom": 0.006018180375657895
+        },
+        "restir_pt": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.2293333333333332,
+            "median": 1.0901999999999998,
+            "std": 0.22749422556774196,
+            "ci95": 0.23877938483224637
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2731,
+            "seed": 0.4301,
+            "temp": 0.3697,
+            "spat": 0.0,
+            "shade": 0.001
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 2.9458211262381777,
+            "mae": 0.11214489582948807,
+            "rel_mse": 377.1212796145485,
+            "psnr_srgb": 11.828895835437926,
+            "mean_lum_est": 0.0985102233648881,
+            "mean_lum_ref": 0.08623831295816414,
+            "energy_ratio": 1.142302301445499
+          },
+          "roi": {
+            "rmse": 4.363517293909143,
+            "mae": 0.2241962830099466,
+            "rel_mse": 514.3252368141333,
+            "psnr_srgb": 8.23140504021128,
+            "mean_lum_est": 0.1319141128872976,
+            "mean_lum_ref": 0.15869452506825527,
+            "energy_ratio": 0.8312455192172554
+          },
+          "efficiency_fom": 0.00178342967034894
+        },
+        "lt_65k": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.4324666666666666,
+            "median": 0.43245,
+            "std": 0.0016391054470859033,
+            "ci95": 0.0017204154934201258
+          },
+          "stage_ms_last": {
+            "gbuf": 0.273,
+            "seed": 0.0195,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.1393
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 26042,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.46445096878763925,
+            "mae": 0.11408600506086304,
+            "rel_mse": 7.710269081548631,
+            "psnr_srgb": 10.229726433644444,
+            "mean_lum_est": 0.062112622193021376,
+            "mean_lum_ref": 0.06232009234855203,
+            "energy_ratio": 0.9966708946069867
+          },
+          "roi": {
+            "rmse": 0.7521005240286863,
+            "mae": 0.286283334903832,
+            "rel_mse": 16.833272825041064,
+            "psnr_srgb": 6.117161141621818,
+            "mean_lum_est": 0.15637959689364392,
+            "mean_lum_ref": 0.15779048249339173,
+            "energy_ratio": 0.9910584873215855
+          },
+          "efficiency_fom": 0.13737115072857095
+        },
+        "lt_524k_eqtime": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.50215,
+            "median": 0.4975,
+            "std": 0.012530881852447573,
+            "ci95": 0.013152493223358831
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2736,
+            "seed": 0.0891,
+            "temp": 0.001,
+            "spat": 0.0,
+            "shade": 0.1331
+          },
+          "diag": {
+            "photons_shot": 524288,
+            "photons_hit": 208916,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.1653584073932934,
+            "mae": 0.07991607882446024,
+            "rel_mse": 0.9768116090078599,
+            "psnr_srgb": 11.300108527230247,
+            "mean_lum_est": 0.062417575611895586,
+            "mean_lum_ref": 0.06232009234855203,
+            "energy_ratio": 1.001564234898728
+          },
+          "roi": {
+            "rmse": 0.26793385534984354,
+            "mae": 0.1932073111015978,
+            "rel_mse": 2.1338579740700085,
+            "psnr_srgb": 7.504246499110612,
+            "mean_lum_est": 0.15764419670072774,
+            "mean_lum_ref": 0.15779048249339173,
+            "energy_ratio": 0.9990729111771991
+          },
+          "efficiency_fom": 0.9419793986674836
+        },
+        "sppm_r025": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 0.7010833333333334,
+            "median": 0.7011499999999999,
+            "std": 0.002694747978321277,
+            "ci95": 0.0028284246025835546
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2747,
+            "seed": 0.0328,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.3973
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 107731,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.024248210119339055,
+            "mae": 0.012733191359136942,
+            "rel_mse": 0.02061628756931086,
+            "psnr_srgb": 25.7467648647139,
+            "mean_lum_est": 0.062447776526951417,
+            "mean_lum_ref": 0.06232009234855203,
+            "energy_ratio": 1.0020488444992228
+          },
+          "roi": {
+            "rmse": 0.03958568442089809,
+            "mae": 0.02980546221382291,
+            "rel_mse": 0.04635035232213846,
+            "psnr_srgb": 22.840336033739224,
+            "mean_lum_est": 0.1576318856929662,
+            "mean_lum_ref": 0.15779048249339173,
+            "energy_ratio": 0.9989948899457092
+          },
+          "efficiency_fom": 30.77060405592398
+        },
+        "sppm_r045": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.3598999999999999,
+            "median": 1.2962500000000001,
+            "std": 0.1584202891046472,
+            "ci95": 0.1662789421707331
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2732,
+            "seed": 0.0338,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 1.0015
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 107731,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.02224019487144243,
+            "mae": 0.011809099448409542,
+            "rel_mse": 0.01792472150469434,
+            "psnr_srgb": 26.155640373724868,
+            "mean_lum_est": 0.06244044320239435,
+            "mean_lum_ref": 0.06232009234855203,
+            "energy_ratio": 1.0019311725850664
+          },
+          "roi": {
+            "rmse": 0.035896426590780364,
+            "mae": 0.02685887795252427,
+            "rel_mse": 0.03837901806573676,
+            "psnr_srgb": 23.59092300855484,
+            "mean_lum_est": 0.1568561133323279,
+            "mean_lum_ref": 0.15779048249339173,
+            "energy_ratio": 0.9940784187594904
+          },
+          "efficiency_fom": 20.10098648463611
+        },
+        "sms_unbiased": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 3.3254333333333332,
+            "median": 3.166,
+            "std": 0.41378184912664623,
+            "ci95": 0.4343080583370196
+          },
+          "stage_ms_last": {
+            "gbuf": 0.273,
+            "seed": 2.8467,
+            "temp": 0.0,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.23056193207070794,
+            "mae": 0.06693684795609929,
+            "rel_mse": 1.8997808653185408,
+            "psnr_srgb": 12.374724053790114,
+            "mean_lum_est": 0.062000412204054896,
+            "mean_lum_ref": 0.06232009234855203,
+            "energy_ratio": 0.9948703518809121
+          },
+          "roi": {
+            "rmse": 0.37322263793412375,
+            "mae": 0.16155635673744262,
+            "rel_mse": 4.0238814070323725,
+            "psnr_srgb": 8.527229910637253,
+            "mean_lum_est": 0.1570111302198224,
+            "mean_lum_ref": 0.15779048249339173,
+            "energy_ratio": 0.9950608410516651
+          },
+          "efficiency_fom": 0.07849534758301237
+        },
+        "ssp_sms_restir": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 2.8904666666666667,
+            "median": 2.8893500000000003,
+            "std": 0.009588048115579463,
+            "ci95": 0.01006367623207346
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2736,
+            "seed": 1.7582,
+            "temp": 0.8622,
+            "spat": 0.0,
+            "shade": 0.0
+          },
+          "diag": {
+            "photons_shot": 0,
+            "photons_hit": 0,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 0,
+            "spat_conv": 0,
+            "spat_inv_ok": 0,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.06415148770190161,
+            "mae": 0.02799360790416432,
+            "rel_mse": 0.14315902934238356,
+            "psnr_srgb": 18.10382586758119,
+            "mean_lum_est": 0.06056229663858763,
+            "mean_lum_ref": 0.06232009234855203,
+            "energy_ratio": 0.971794077259495
+          },
+          "roi": {
+            "rmse": 0.10449833993473447,
+            "mae": 0.06556052087155761,
+            "rel_mse": 0.312965611582611,
+            "psnr_srgb": 14.832297522826604,
+            "mean_lum_est": 0.15444839683763797,
+            "mean_lum_ref": 0.15779048249339173,
+            "energy_ratio": 0.9788194724869181
+          },
+          "efficiency_fom": 1.1058678355809646
+        },
+        "restir_bdpt": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 1.3986666666666665,
+            "median": 1.3963999999999999,
+            "std": 0.005032958043404143,
+            "ci95": 0.005282624745711149
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2748,
+            "seed": 0.0266,
+            "temp": 0.4157,
+            "spat": 0.4669,
+            "shade": 0.212
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 26047,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 50232,
+            "spat_conv": 0,
+            "spat_inv_ok": 187,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.4597640318167556,
+            "mae": 0.11387082519778409,
+            "rel_mse": 7.43606335450356,
+            "psnr_srgb": 10.230217036969968,
+            "mean_lum_est": 0.0619415196504033,
+            "mean_lum_ref": 0.06232009234855203,
+            "energy_ratio": 0.9939253508157305
+          },
+          "roi": {
+            "rmse": 0.7464125356138728,
+            "mae": 0.286307221947722,
+            "rel_mse": 16.31382894410399,
+            "psnr_srgb": 6.118373808349615,
+            "mean_lum_est": 0.15656657322735457,
+            "mean_lum_ref": 0.15779048249339173,
+            "energy_ratio": 0.9922434531747603
+          },
+          "efficiency_fom": 0.043896940849482716
+        },
+        "stims_1corr": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 2.7279,
+            "median": 2.7247000000000003,
+            "std": 0.015248999967210995,
+            "ci95": 0.016005447269664196
+          },
+          "stage_ms_last": {
+            "gbuf": 0.273,
+            "seed": 0.0256,
+            "temp": 0.3942,
+            "spat": 1.8115,
+            "shade": 0.2191
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 26047,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 50051,
+            "spat_conv": 49628,
+            "spat_inv_ok": 49627,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.26943076486373374,
+            "mae": 0.1020348579107262,
+            "rel_mse": 2.5843005230981464,
+            "psnr_srgb": 10.415721346378671,
+            "mean_lum_est": 0.061953946134999535,
+            "mean_lum_ref": 0.06232009234855203,
+            "energy_ratio": 0.994124748540091
+          },
+          "roi": {
+            "rmse": 0.43617725621345577,
+            "mae": 0.25362974912224834,
+            "rel_mse": 5.628339995438431,
+            "psnr_srgb": 6.434497876217309,
+            "mean_lum_est": 0.15680886709055122,
+            "mean_lum_ref": 0.15779048249339173,
+            "energy_ratio": 0.9937789948586943
+          },
+          "efficiency_fom": 0.06520801558712061
+        },
+        "stims_2corr": {
+          "gpu_ms": {
+            "n": 6,
+            "mean": 2.6803666666666666,
+            "median": 2.64085,
+            "std": 0.10978325312481263,
+            "ci95": 0.1152292001285092
+          },
+          "stage_ms_last": {
+            "gbuf": 0.2734,
+            "seed": 0.0276,
+            "temp": 0.3932,
+            "spat": 1.7152,
+            "shade": 0.2202
+          },
+          "diag": {
+            "photons_shot": 65536,
+            "photons_hit": 26047,
+            "temp_att": 0,
+            "temp_conv": 0,
+            "temp_inv_ok": 0,
+            "spat_att": 50051,
+            "spat_conv": 49629,
+            "spat_inv_ok": 49628,
+            "cusp_damped": 0,
+            "nan_guarded": 0
+          },
+          "whole": {
+            "rmse": 0.26950379731973817,
+            "mae": 0.10204176093495014,
+            "rel_mse": 2.5856008379271898,
+            "psnr_srgb": 10.415756598359089,
+            "mean_lum_est": 0.0619613399301252,
+            "mean_lum_ref": 0.06232009234855203,
+            "energy_ratio": 0.9942433907764394
+          },
+          "roi": {
+            "rmse": 0.43632530970837907,
+            "mae": 0.25365382454675944,
+            "rel_mse": 5.632656157901089,
+            "psnr_srgb": 6.434512398173219,
+            "mean_lum_est": 0.1568351818295,
+            "mean_lum_ref": 0.15779048249339173,
+            "energy_ratio": 0.9939457649866066
+          },
+          "efficiency_fom": 0.0672268906903497
+        }
+      }
+    }
+  },
+  "gpu_end": {
+    "name": "NVIDIA GeForce RTX 4090",
+    "clock_mhz": 2580.0,
+    "power_w": 89.14,
+    "temp_c": 44.07,
+    "util_pct": 3.0,
+    "contended_warning": false
+  }
+}
