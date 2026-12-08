@@ -25,7 +25,7 @@ STiMS applies a single first-order Implicit Function Theorem (IFT) operator on t
 
 | Regime | Measured Result (RTX 4090) | Takeaway |
 | :--- | :--- | :--- |
-| **Curved Specular & Glossy MVs** ($\alpha \in [0, 0.25]$, 0 extra rays) | **0.032–0.034 px** median / **0.12–0.13 px** P95 error (vs. 0.953–0.880 px for rigid-frame Zeng et al. 2021) | **Strong win:** Exact $SE(3)$ rigid-frame $2\times 2$ IFT + tangent-frame geodesic torsion cuts error **28×** at negligible ALU cost. |
+| **Curved Specular & Glossy MVs** ($\alpha \in [0, 0.25]$, 0 extra rays) | **0.032–0.034 px** median / **0.12–0.13 px** P95 error (vs. 0.953–0.880 px for rigid-frame Zeng et al. 2021) | **Strongest real-time contribution:** Exact $SE(3)$ rigid-frame $2\times 2$ IFT + in-plane tangent-frame rotation cuts error **28×** at negligible ALU cost. |
 | **Sharp $m=1$ Caustics & Fast Motion / Coarse Meshes** | **16.47 dB** (+10.1 dB vs. ReSTIR BDPT reconnection); **88.3%** temporal inv. at $4\times$ speed (vs. **15.6%** direct Newton); **81.1%** inv. on 12-sided mesh with 2 correctors | **Clear win for crispness:** Preserves sharp cusps without SPPM blur and handles low-poly meshes & fast motion. |
 | **Focused $m=2$ Glass Sphere** | STiMS: **24.55 dB** sRGB PSNR (5.87 ms), **0.864** HDR RMSE vs. 524K LT **0.140** RMSE (0.65 ms) | **Mixed / Fold Fireflies:** Temporal accumulation amplifies rare high-weight samples near $|\det\mathbf{J}_{\mathbf{u}}| \to 0$ folds. |
 | **Deforming Multi-Branch Water** ($B \ge 5$ waves) | STiMS: **0.436** RMSE (2.64 ms) vs. SPPM **0.040** (0.70 ms) & SSP-SMS+ReSTIR **0.105** (2.89 ms) | **Clear loss:** Single-slot reservoirs have a high multi-branch variance constant and need a prev-frame TLAS for deforming meshes. |
@@ -65,7 +65,7 @@ For full CLI parameterization and a blueprint for recreating this autonomous sci
 ## Repository Layout
 
 - [`src/`](src/) — Standalone C++20 headless Vulkan 1.4 testbed and 18 HLSL compute shaders (`stims.hlsl`, `manifold.hlsli`, `mv_bench.hlsl`, plus 7 baselines)
-- [`tests/oracle/`](tests/oracle/) — Double-precision analytical/FD Jacobian, Schur complement, geodesic torsion, and 256-trial Monte Carlo unbiasedness oracles
+- [`tests/oracle/`](tests/oracle/) — Double-precision analytical/FD Jacobian, Schur complement, in-plane frame rotation, and 256-trial Monte Carlo unbiasedness oracles
 - [`experiments/`](experiments/) — Automated benchmark harness, raw logged RTX 4090 JSON results (`experiments/results/`), and figure/diagram generators
 - [`figures/`](figures/) — Programmatically generated crops, plots, teaser, and strict-XML 2×2 overview schematic
 - [`paper/`](paper/) — PDF, LaTeX (`acmart`), Markdown, BibTeX, PDF builder, and archived automated peer review

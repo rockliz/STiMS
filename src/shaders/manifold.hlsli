@@ -77,7 +77,7 @@ HalfVecEval EvalHalfVector(
     float ds_dv_h = -dot(s, dn_dv) * hn;
     float dt_dv_h = -dot(t, dn_dv) * hn;
 
-    // Exact geodesic tangent-frame torsion for MakeOnb(n, s, t) on glossy microfacets (h* != 0)
+    // Exact in-plane tangent-frame rotation (spin connection) for MakeOnb(n, s, t) on glossy microfacets (h* != 0)
     if ((g_frame.flags & FLAG_USE_TWIST) != 0u) {
         float hs = dot(h, s);
         float ht = dot(h, t);

@@ -134,3 +134,24 @@ We thank the independent reviewer agent for a thorough, code-level audit. Every 
 - **Major 1:** Scrubbed `src/scenes/scenes.cpp:327` to `// Oil lamp scene: curved golden brass reservoir + curved refractive glass chimney`.
 - **Major 2:** Added the identical `isDeforming != 0u` spatial-only fallback guard to `cs_bdpt_temp` in `src/shaders/restir_bdpt.hlsl`, compiled cleanly (`build.ps1`), and re-ran Exp 2 (`2–3%` idle RTX 4090, `contended_warning: false`) and Exp 5 (`0–13%` idle). On `Water Pool`, `ReSTIR BDPT` now preserves full unbiased flux (`0.221 → 0.992`, `RMSE 0.7464`, `1.40 ± 0.01 ms`, matching 65K Light Tracing `0.7521`), and in Exp 5 sits at `0.376–0.387` RMSE (`1.7×` above spatial-only STiMS `0.221–0.226`), confirming a completely fair deforming-mesh comparison. All crops, plots, tables, and PDF were regenerated from the updated JSON logs.
 - **Minor 1–6:** Fixed Zeng et al. (2021) coauthors in `paper/build_pdf.py` (`Z. Zeng, S. Liu, J. Yang, L. Wang, and L.-Q. Yan`), cited Heitz (2018) GGX VNDF `[2]` across all three manuscript formats (15/15 cited, 0 unused), escaped all f-string set literals (`{{...}}`), switched `fig5_temporal_curved_ring.svg` to plot `Caustic ROI RelMSE` and updated Fig. 9's caption to *"overall by 2.8×"*, fixed `Oil Lamp`'s `"Reference (134M)"` crop label, switched comparison strips and teaser to `stims_2corr` labeled `"STiMS (2 corr.)"`, updated `SSP-SMS` tile description to `$2\times 2$ pixel tiles (4 angular sectors)`, refreshed `paper/tables_autogen.tex` and added a `pdflatex` SVG note to `stims_paper.tex`, and rebuilt `paper/stims_paper.pdf` (16 pages, 18 bookmarks).
+
+
+---
+
+## Round 3 — Independent Online Prior-Art & Terminology Audit (`v1.0.1` Errata)
+
+- **Auditor:** Independent Read-Only Prior-Art & Novelty Auditor (`Gemini 4 Neon-High`, web-search enabled, fresh context)
+- **Date:** 2026-12-08
+- **Target:** Published `v1.0.0` technical report (`stims_paper.md`, `stims_paper.tex`, `references.bib`, `build_pdf.py`)
+
+### Summary of Findings & `v1.0.1` Corrections Applied
+1. **Differential-Geometry Terminology Fix:** In `v1.0.0`, $\tau_u = \mathbf{t}\cdot(\partial\mathbf{s}/\partial u)$ was mislabeled *"geodesic torsion"*. Extrinsic geodesic torsion is $-\mathbf{t}\cdot(\partial\mathbf{n}/\partial u)$, whereas $\mathbf{t}\cdot(\partial\mathbf{s}/\partial u)$ is the intrinsic **in-plane tangent-frame rotation (spin connection)**. Corrected across the paper, PDF, oracle comments, shader comments, and README, and framed accurately as an implementation-critical GPU derivative check (citing Jakob & Marschner 2012, Kaplanyan et al. 2014, and Zeltner et al. 2020 for full shading-frame differentiation).
+2. **Missing Prior-Art Citations Added (6 references, 21 total):**
+   - **Chen & Arvo (2000)** (*ACM TOG*, specular path perturbation via IFT)
+   - **Kaplanyan et al. (2014)** (*SIGGRAPH*, natural-constraint path space / glossy frame differentiation)
+   - **Zimmer et al. (2015)** (*EGSR*, offline multi-ray path-space motion estimation via temporal Manifold Exploration)
+   - **Manzi et al. (2016)** (*SIGGRAPH Asia*, temporal gradient-domain half-vector shifts)
+   - **Hirvonen et al. (2019)** (*Ray Tracing Gems* Ch. 32, real-time zero-extra-ray local-curvature thin-lens reflection MVs)
+   - **Kern et al. (2024)** (*EGSR*, `ReSTIR FG` forward caustic photon reservoir seeding)
+3. **Bibliography Correction:** Fixed `junkins2026cgns` to include all five coauthors (Orion Junkins, Markus Kettunen, Daqi Lin, Ravi Ramamoorthi, and Chris Wyman) and exact title (*"Compatibility-Guided Neighbor Selection for ReSTIR"*, PACMCGIT / HPG 2026).
+4. **Honest Novelty Positioning:** Reframed the caustic half transparently as an empirical GPU design-space and failure-mode study adapting manifold-continuation shifts into Vulkan ray-query GRIS, while highlighting the zero-extra-ray anisotropic & glossy $SE(3)$ $2\times 2$ IFT curved reflection motion vector (bridging Zimmer et al. 2015 and Hirvonen/Zeng 2019/2021) as the paper's strongest practical real-time contribution.

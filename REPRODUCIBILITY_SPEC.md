@@ -50,7 +50,7 @@ Every experiment can be re-run with custom scenes, resolutions, motion speeds, t
 
 #### Example Custom Runs
 ```powershell
-# 1. Verify FP64 derivatives, Schur complement, geodesic torsion, and 256-trial 1D unbiasedness:
+# 1. Verify FP64 derivatives, Schur complement, in-plane frame rotation, and 256-trial 1D unbiasedness:
 python tests/oracle/stims_fp64_oracle.py
 python tests/oracle/stims_mc_unbiasedness_oracle.py
 
@@ -117,7 +117,7 @@ study:
    - Write explicit hypotheses and failure conditions *before* writing code. Commit to reporting negative and bounded results as first-class outcomes.
 2. **Stage 1 — Double-Precision Mathematical Oracle (`tests/oracle/`):**
    - Implement every analytical derivative, Jacobian, integrator weight, and shift mapping in FP64.
-   - Gate progress on: finite-difference relative error $< 10^{-8}$, linear-solver agreement $< 10^{-14}$, and a small-scale Monte Carlo $z$-test ($|z| < 2$). Fix any mathematical bugs discovered here (e.g., tangent-frame torsion) before touching GPU shaders.
+   - Gate progress on: finite-difference relative error $< 10^{-8}$, linear-solver agreement $< 10^{-14}$, and a small-scale Monte Carlo $z$-test ($|z| < 2$). Fix any mathematical bugs discovered here (e.g., omitted in-plane tangent-frame rotation on glossy surfaces) before touching GPU shaders.
 3. **Stage 2 — Unified Headless GPU Testbed & Baseline Fairness Audit (`src/`):**
    - Implement the proposed method and *all* baselines inside a single shared testbed (identical geometry, BVH/TLAS, BRDFs, RNGs, hardware timestamp queries, zero `NaN`/`Inf` counters).
    - Actively audit every baseline for unfair bottlenecks (e.g., hash caps, MIS normalization bugs, reference parity) and log every fix transparently.

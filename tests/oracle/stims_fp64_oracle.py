@@ -172,7 +172,7 @@ def half_vector_and_derivs(x_prev, x_curr, x_next, n, s, t, dn_du, dn_dv,
     dh_du = dh_dx_curr @ s
     dh_dv = dh_dx_curr @ t
 
-    # Parallel-transport frame derivatives (torsion-free):
+    # Parallel-transport frame derivatives (zero in-plane spin connection):
     # ds/du = -(s . dn_du) n,  dt/du = -(t . dn_du) n
     # ds/dv = -(s . dn_dv) n,  dt/dv = -(t . dn_dv) n
     hn = float(np.dot(h, n))
@@ -668,8 +668,8 @@ def test_3_gris_shift_jacobian_glossy():
     # Test change of variables T_{a->b}: x1_a -> x1_b preserving h_perp(u) = (s.h, t.h)
     # on a curved reflective sphere between two camera/receiver positions x0_a and x0_b!
     # NOTE ON TANGENT FRAME TWIST:
-    # Our J_u assumed parallel-transported (torsion-free) ds/du = -(s.dn/du) n!
-    # If make_onb(n) has non-zero geodesic torsion (twist around n), then d(s.h)/du
+    # Our J_u assumed a parallel-transported frame ds/du = -(s.dn/du) n!
+    # If make_onb(n) has non-zero in-plane frame rotation (spin connection around n), then d(s.h)/du
     # has an extra term (ds/du . t) * (t . h) != 0 when h_target != (0,0)!
     # Let's TEST BOTH:
     #  (a) Isotropic microfacet / radial-symmetric h_perp? Wait: if h* = (u, v) is held fixed
@@ -685,7 +685,7 @@ def test_3_gris_shift_jacobian_glossy():
     # I_b = \int_{U_a} g(T(x1_a)) * |J_T(x1_a)| dA(x1_a)
     dir0 = normalize(np.array([0.05, -0.85, 0.52]))
     # Pick a fixed reference tangent vector e_ref orthogonal to n via Gram-Schmidt so we can
-    # evaluate exact frame twist OR test torsion-free J_u!
+    # evaluate exact in-plane frame rotation OR test parallel-transport approx J_u!
     def eval_frame_with_exact_derivs(sph, p):
         n = normalize(p - sph.c)
         # Gram-Schmidt against constant vector e0 = (1, 0, 0)
@@ -759,7 +759,7 @@ def test_3_gris_shift_jacobian_glossy():
     err_no = abs(jac_no_twist - true_jac) / true_jac
     print(f"  True area Jacobian |dA(x1_b)/dA(x1_a)| (FD)       : {true_jac:.8f}")
     print(f"  IFT ratio WITH tangent-frame twist term           : {jac_with_twist:.8f} (relErr={err_tw:.2e})")
-    print(f"  IFT ratio WITHOUT twist term (torsion-free approx): {jac_no_twist:.8f} (relErr={err_no:.2e})")
+    print(f"  IFT ratio WITHOUT twist term (parallel-transport approx): {jac_no_twist:.8f} (relErr={err_no:.2e})")
     # NOTE: Look at what happens when h_tgt is near (0,0) (glossy alpha <= 0.15) vs large h_tgt!
     # Here dir0 was NOT a specular root, so h_tgt was HUGE (~0.5)! Let's also check at a realistic glossy h_tgt (alpha=0.10):
     assert err_tw < 1e-7, "Exact IFT Jacobian with twist failed!"
